@@ -1,0 +1,17 @@
+<svg width="800" height="420" viewBox="0 0 800 420" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc">
+  <title id="title">Supporto IT</title>
+  <desc id="desc">Laptop con icona di assistenza per supporto tecnico.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#1f2937"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="420" rx="28" fill="url(#bg)"/>
+  <rect x="180" y="90" width="360" height="220" rx="14" fill="#111827" stroke="#93c5fd" stroke-width="4"/>
+  <rect x="150" y="300" width="420" height="26" rx="13" fill="#1f2937"/>
+  <circle cx="620" cy="170" r="74" fill="#111827" stroke="#60a5fa" stroke-width="8"/>
+  <path d="M620 136 V178" stroke="#e5e7eb" stroke-width="12" stroke-linecap="round"/>
+  <circle cx="620" cy="218" r="7" fill="#e5e7eb"/>
+  <path d="M238 132 H480 M238 164 H450 M238 196 H420" stroke="#bfdbfe" stroke-width="10" stroke-linecap="round" opacity="0.6"/>
+</svg>

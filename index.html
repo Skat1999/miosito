@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sabato Pescatore | Consulente Informatico</title>
+    <meta
+      name="description"
+      content="Sito one-page premium di Sabato Pescatore, consulente informatico specializzato in sviluppo web, automazioni, supporto IT e consulenza."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <canvas id="galaxy-canvas" aria-hidden="true"></canvas>
+    <div class="post-hero-flow-ref" aria-hidden="true">
+      <svg viewBox="0 0 1440 900" preserveAspectRatio="none">
+        <g class="flow-group flow-group--one">
+          <path d="M-120 470 C 120 390, 260 560, 520 470 S 960 380, 1540 460" />
+          <path d="M-120 500 C 130 420, 270 590, 540 500 S 980 410, 1540 490" />
+          <path d="M-120 530 C 130 450, 280 620, 560 530 S 1010 440, 1540 520" />
+        </g>
+        <g class="flow-group flow-group--two">
+          <path d="M-160 360 C 90 290, 250 440, 510 360 S 970 280, 1540 350" />
+          <path d="M-160 390 C 95 320, 265 470, 530 390 S 990 310, 1540 380" />
+        </g>
+        <g class="flow-circuit-lines">
+          <path d="M-40 310 H 170 L 230 360 H 420 L 490 320 H 730 L 790 360 H 1020 L 1100 330 H 1500" />
+          <path d="M-40 610 H 200 L 250 560 H 470 L 540 620 H 760 L 830 580 H 1070 L 1150 620 H 1500" />
+          <path d="M-40 700 H 150 L 220 650 H 410 L 470 690 H 650 L 720 650 H 910 L 980 700 H 1500" />
+        </g>
+      </svg>
+    </div>
+    <div class="ambient ambient--top" aria-hidden="true"></div>
+    <div class="ambient ambient--bottom" aria-hidden="true"></div>
+
+    <header class="site-header glass">
+      <div class="header-row">
+        <a href="#hero" class="brand">
+          <img src="image/logo-sabato-wordmark.svg?v=4" alt="Logo Sabato Pescatore" class="brand-logo" />
+        </a>
+        <nav class="site-nav">
+          <a href="#services">Servizi</a>
+          <a href="#process">Processo</a>
+          <a href="#about">About</a>
+          <a href="#contact">Contatti</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section id="hero" class="hero">
+        <div class="hero-overlay"></div>
+        <div class="hero-content container">
+        </div>
+        <a href="#services" class="hero-scroll" aria-label="Scorri alla sezione servizi"></a>
+      </section>
+
+      <section id="services" class="section container planet-section">
+        <div class="section-head">
+          <p class="eyebrow">Servizi</p>
+          <h2>Soluzioni digitali concrete e scalabili</h2>
+        </div>
+        <div class="services-carousel" id="services-carousel">
+          <button class="carousel-btn carousel-btn--prev" id="services-prev" aria-label="Servizio precedente">
+            &#10094;
+          </button>
+          <div class="services-track" id="services-track">
+            <div class="services-track-inner" id="services-track-inner">
+            <article class="service-card glass is-active">
+              <span class="service-index">01</span>
+              <img
+                class="service-image"
+                src="https://images.unsplash.com/photo-1461749280684-dccba630e2f6?auto=format&fit=crop&w=1600&q=80"
+                alt="Sviluppo web professionale su laptop"
+                loading="lazy"
+              />
+              <h3>Sviluppo Web</h3>
+              <p>Siti e web app ad alte prestazioni con esperienza utente curata.</p>
+            </article>
+            <article class="service-card glass">
+              <span class="service-index">02</span>
+              <img
+                class="service-image"
+                src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1600&q=80"
+                alt="Dashboard tecnologica per automazioni digitali"
+                loading="lazy"
+              />
+              <h3>Automazioni</h3>
+              <p>Flussi automatici per ridurre tempi operativi e migliorare la produttivita.</p>
+            </article>
+            <article class="service-card glass">
+              <span class="service-index">03</span>
+              <img
+                class="service-image"
+                src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1600&q=80"
+                alt="Rack di rete e infrastruttura server per gestione firewall"
+                loading="lazy"
+              />
+              <h3>Gestione sistemi e infrastrutture IT</h3>
+              <p>Amministrazione server, rete e servizi critici per stabilita, sicurezza e continuita operativa.</p>
+            </article>
+            <article class="service-card glass">
+              <span class="service-index">04</span>
+              <img
+                class="service-image"
+                src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=1600&q=80"
+                alt="Assistenza hardware e software in ambiente tecnico"
+                loading="lazy"
+              />
+              <h3>Assistenza hardware e software</h3>
+              <p>Interventi rapidi su dispositivi e applicativi, con supporto continuo per mantenere il lavoro fluido.</p>
+            </article>
+            </div>
+          </div>
+          <button class="carousel-btn carousel-btn--next" id="services-next" aria-label="Servizio successivo">
+            &#10095;
+          </button>
+        </div>
+        <div class="carousel-dots" id="services-dots" aria-hidden="true">
+          <span class="dot is-active"></span>
+          <span class="dot"></span>
+          <span class="dot"></span>
+          <span class="dot"></span>
+        </div>
+      </section>
+
+      <section id="process" class="workflow-web" aria-labelledby="workflow-title">
+        <div class="workflow-orb workflow-orb--teal" aria-hidden="true"></div>
+        <div class="workflow-orb workflow-orb--blue" aria-hidden="true"></div>
+        <div class="workflow-web__container">
+          <div class="workflow-web__head">
+            <p class="workflow-web__kicker">WORKFLOW WEB</p>
+            <h2 id="workflow-title" class="workflow-web__title">
+              Creo, collaboro e metto online siti che fanno crescere il business.
+              <span class="workflow-web__morphline" aria-live="polite">
+                <span class="workflow-web__keyword" id="workflow-morph-word">Create</span>
+              </span>
+            </h2>
+          </div>
+          <div class="workflow-web__grid">
+            <article class="workflow-card" tabindex="0">
+              <span class="workflow-card__num">01</span>
+              <div class="workflow-card__content">
+                <p class="workflow-card__step">STRATEGIA</p>
+                <h3>Create</h3>
+                <p class="workflow-card__desc">
+                  Analisi obiettivi, architettura pagine e posizionamento orientato alle conversioni.
+                </p>
+              </div>
+            </article>
+            <article class="workflow-card" tabindex="0">
+              <span class="workflow-card__num">02</span>
+              <div class="workflow-card__content">
+                <p class="workflow-card__step">DESIGN + UX</p>
+                <h3>Design</h3>
+                <p class="workflow-card__desc">
+                  Interfacce moderne, responsive e ad alto impatto visivo, curate su desktop e mobile.
+                </p>
+              </div>
+            </article>
+            <article class="workflow-card" tabindex="0">
+              <span class="workflow-card__num">03</span>
+              <div class="workflow-card__content">
+                <p class="workflow-card__step">SVILUPPO</p>
+                <h3>Collaborate</h3>
+                <p class="workflow-card__desc">
+                  Sviluppo in sprint con feedback continuo, allineamento costante e massima trasparenza.
+                </p>
+              </div>
+            </article>
+            <article class="workflow-card" tabindex="0">
+              <span class="workflow-card__num">04</span>
+              <div class="workflow-card__content">
+                <p class="workflow-card__step">LANCIO</p>
+                <h3>Go Live</h3>
+                <p class="workflow-card__desc">
+                  Messa online, SEO tecnico, performance tuning e supporto evolutivo post-lancio.
+                </p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="about" class="section container about planet-section">
+        <div class="about-text">
+          <p class="eyebrow">About</p>
+          <h2
+            class="about-typewriter about-typewriter--title"
+            id="about-title-typewriter"
+            data-full-text="Competenze tecniche al servizio dei risultati"
+          ></h2>
+          <p
+            class="about-typewriter"
+            id="about-typewriter"
+            data-full-text="Laureato in informatica, supporto aziende e professionisti nella costruzione di ecosistemi digitali affidabili. Dal frontend all'infrastruttura, ogni scelta tecnica e guidata da efficienza, manutenzione e valore reale."
+          ></p>
+          <div class="about-satisfaction glass" role="img" aria-label="Clienti soddisfatti al 100 percento">
+            <div class="about-satisfaction-head">
+              <span class="about-satisfaction-label">Clienti soddisfatti</span>
+              <span class="about-satisfaction-value" id="about-satisfaction-value">100%</span>
+            </div>
+            <div class="about-satisfaction-track" id="about-satisfaction-track">
+              <span class="about-satisfaction-fill" id="about-satisfaction-fill"></span>
+            </div>
+            <p class="about-satisfaction-note">Passa il mouse sulla barra per esplorarla</p>
+          </div>
+
+          <div class="about-tech">
+            <p class="about-tech-title">Linguaggi e tecnologie utilizzati</p>
+            <div class="about-tech-grid">
+              <span class="about-tech-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" alt="HTML5" loading="lazy" />HTML5</span>
+              <span class="about-tech-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" alt="CSS3" loading="lazy" />CSS3</span>
+              <span class="about-tech-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" alt="JavaScript" loading="lazy" />JavaScript</span>
+              <span class="about-tech-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typescript/typescript-original.svg" alt="TypeScript" loading="lazy" />TypeScript</span>
+              <span class="about-tech-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg" alt="React" loading="lazy" />React</span>
+              <span class="about-tech-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nextjs/nextjs-original.svg" alt="Next.js" loading="lazy" />Next.js</span>
+              <span class="about-tech-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg" alt="Node.js" loading="lazy" />Node.js</span>
+              <span class="about-tech-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/php/php-original.svg" alt="PHP" loading="lazy" />PHP</span>
+              <span class="about-tech-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg" alt="MySQL" loading="lazy" />MySQL</span>
+              <span class="about-tech-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/wordpress/wordpress-plain.svg" alt="WordPress" loading="lazy" />WordPress</span>
+              <span class="about-tech-item"><img src="https://cdn.simpleicons.org/shopify/95BF47" alt="Shopify" loading="lazy" />Shopify</span>
+              <span class="about-tech-item"><img src="https://cdn.simpleicons.org/framer/ffffff" alt="Framer" loading="lazy" />Framer</span>
+              <span class="about-tech-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg" alt="Git" loading="lazy" />Git</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="contact" class="section container planet-section">
+        <div class="section-head">
+          <p class="eyebrow">Contatti</p>
+          <h2>Parliamo del tuo prossimo progetto</h2>
+        </div>
+        <div class="contact-card glass">
+          <h3 class="contact-card-title">Richiedi informazioni</h3>
+          <form class="contact-form" action="mailto:info@sabatopescatore.it" method="post" enctype="text/plain">
+            <label class="contact-field">
+              <span>Nome</span>
+              <input type="text" name="nome" placeholder="Il tuo nome" required />
+            </label>
+            <label class="contact-field">
+              <span>Email</span>
+              <input type="email" name="email" placeholder="nome@email.com" required />
+            </label>
+            <label class="contact-field">
+              <span>Tipo richiesta</span>
+              <select name="tipo-richiesta" required>
+                <option value="">Seleziona una voce</option>
+                <option value="sito-vetrina">Sito vetrina</option>
+                <option value="ecommerce">E-commerce</option>
+                <option value="restyling-sito">Restyling sito</option>
+                <option value="gestione-infrastrutture-it">Gestione infrastrutture IT</option>
+                <option value="automazioni">Automazioni</option>
+                <option value="assistenza-hardware-software">Assistenza hardware/software</option>
+              </select>
+            </label>
+            <label class="contact-field contact-field--full">
+              <span>Messaggio</span>
+              <textarea name="messaggio" rows="5" placeholder="Raccontami la tua esigenza..." required></textarea>
+            </label>
+            <button class="btn btn-solid contact-submit" type="submit">Invia richiesta</button>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container site-footer-grid">
+        <div>
+          <a href="#hero" class="footer-brand">
+            <img src="image/logo-sabato-wordmark.svg?v=4" alt="Logo Sabato Pescatore" class="footer-brand-logo" />
+          </a>
+          <p class="footer-caption">Sviluppo siti web, infrastrutture IT, automazioni e assistenza hardware/software.</p>
+        </div>
+        <div>
+          <p class="footer-title">Contatti</p>
+          <div class="footer-links">
+            <a class="footer-contact-item" href="mailto:info@sabatopescatore.it"><span class="footer-icon">✉</span>info@sabatopescatore.it</a>
+            <span class="footer-contact-item"><span class="footer-icon">🌍</span>Da remoto in tutto il mondo</span>
+          </div>
+        </div>
+      </div>
+      <div class="site-footer-bottom">
+        <div class="container site-footer-bottom-row">
+          <p>© 2026 Sabato Pescatore. Tutti i diritti riservati.</p>
+          <div class="footer-bottom-links">
+            <a href="#services">Servizi</a>
+            <a href="#process">Workflow</a>
+            <a href="#about">About</a>
+            <a href="#contact">Contatti</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script src="https://unpkg.com/gsap@3.12.5/dist/gsap.min.js"></script>
+    <script src="https://unpkg.com/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+    <script type="module" src="./script.js"></script>
+  </body>
+</html>

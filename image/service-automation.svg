@@ -1,0 +1,18 @@
+<svg width="800" height="420" viewBox="0 0 800 420" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc">
+  <title id="title">Automazioni</title>
+  <desc id="desc">Ingranaggi e frecce per processi automatici.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#111827"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="420" rx="28" fill="url(#bg)"/>
+  <circle cx="290" cy="210" r="88" fill="none" stroke="#93c5fd" stroke-width="18"/>
+  <circle cx="290" cy="210" r="34" fill="#93c5fd" opacity="0.22"/>
+  <circle cx="470" cy="210" r="60" fill="none" stroke="#60a5fa" stroke-width="14"/>
+  <circle cx="470" cy="210" r="22" fill="#60a5fa" opacity="0.22"/>
+  <path d="M150 130 H235 M150 210 H180 M150 290 H235" stroke="#e5e7eb" stroke-width="10" stroke-linecap="round" opacity="0.65"/>
+  <path d="M545 210 H650" stroke="#e5e7eb" stroke-width="10" stroke-linecap="round"/>
+  <path d="M620 180 L650 210 L620 240" fill="none" stroke="#e5e7eb" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

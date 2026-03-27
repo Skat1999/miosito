@@ -1,0 +1,16 @@
+<svg width="800" height="420" viewBox="0 0 800 420" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc">
+  <title id="title">Consulenza IT</title>
+  <desc id="desc">Grafico di crescita e scudo per consulenza strategica e sicurezza.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#1f2937"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="420" rx="28" fill="url(#bg)"/>
+  <rect x="130" y="80" width="390" height="250" rx="16" fill="#111827" stroke="#93c5fd" stroke-width="4"/>
+  <path d="M180 260 L250 210 L320 230 L410 150 L470 180" fill="none" stroke="#93c5fd" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M454 148 L480 146 L472 172" fill="none" stroke="#93c5fd" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M610 108 L680 136 V196 C680 248 651 284 610 306 C569 284 540 248 540 196 V136 Z" fill="#111827" stroke="#60a5fa" stroke-width="8"/>
+  <path d="M578 200 L602 224 L644 176" fill="none" stroke="#e5e7eb" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

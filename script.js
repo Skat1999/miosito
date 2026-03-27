@@ -35,7 +35,7 @@ function initGalaxyScene() {
   const postHeroFlow = document.querySelector(".post-hero-flow-ref");
 
   const scene = new THREE.Scene();
-  scene.fog = new THREE.Fog(0x050505, 14, 62);
+  scene.fog = new THREE.Fog(0x0a0a0a, 14, 62);
   const camera = new THREE.PerspectiveCamera(46, 1, 0.1, 120);
   const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: !isMobile });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, isMobile ? 1.3 : 1.7));
@@ -60,7 +60,7 @@ function initGalaxyScene() {
   const nodeCloud = new THREE.Points(
     pointsGeo,
     new THREE.PointsMaterial({
-      color: 0x4ade80,
+      color: 0xffffff,
       size: isMobile ? 0.05 : 0.06,
       transparent: true,
       opacity: 0.45,
@@ -84,7 +84,7 @@ function initGalaxyScene() {
   const links = new THREE.LineSegments(
     linksGeo,
     new THREE.LineBasicMaterial({
-      color: 0x22c55e,
+      color: 0xffffff,
       transparent: true,
       opacity: 0.18,
     })
@@ -95,7 +95,7 @@ function initGalaxyScene() {
   const packetCount = isMobile ? 14 : 24;
   const packets = [];
   const packetMat = new THREE.MeshBasicMaterial({
-    color: 0x4ade80,
+    color: 0xffffff,
     transparent: true,
     opacity: 0.85,
   });
@@ -118,7 +118,7 @@ function initGalaxyScene() {
   const floor = new THREE.Mesh(
     new THREE.PlaneGeometry(120, 90, 40, 40),
     new THREE.MeshStandardMaterial({
-      color: 0x052e16,
+      color: 0x0a0a0a,
       roughness: 0.85,
       metalness: 0.1,
       transparent: true,
@@ -128,7 +128,7 @@ function initGalaxyScene() {
   floor.rotation.x = -Math.PI / 2;
   floor.position.set(0, -4.2, -20);
   scene.add(floor);
-  const floorGrid = new THREE.GridHelper(120, 42, 0x14532d, 0x14532d);
+  const floorGrid = new THREE.GridHelper(120, 42, 0x222222, 0x222222);
   floorGrid.position.set(0, -4.18, -20);
   floorGrid.material.opacity = 0.18;
   floorGrid.material.transparent = true;
@@ -140,14 +140,14 @@ function initGalaxyScene() {
   const laptop = new THREE.Group();
   heroStage.add(laptop);
   const laptopShellMat = new THREE.MeshPhysicalMaterial({
-    color: 0x14532d,
+    color: 0x000000,
     metalness: 0.58,
     roughness: 0.28,
     clearcoat: 0.65,
     clearcoatRoughness: 0.28,
   });
   const laptopDarkMat = new THREE.MeshStandardMaterial({
-    color: 0x052e16,
+    color: 0x000000,
     metalness: 0.24,
     roughness: 0.34,
   });
@@ -159,7 +159,7 @@ function initGalaxyScene() {
 
   const trackpad = new THREE.Mesh(
     new THREE.BoxGeometry(1.65, 0.012, 1.05),
-    new THREE.MeshStandardMaterial({ color: 0x0b3b20, metalness: 0.2, roughness: 0.4 })
+    new THREE.MeshStandardMaterial({ color: 0x000000, metalness: 0.24, roughness: 0.38 })
   );
   trackpad.position.set(0, 0.13, 1.05);
   base.add(trackpad);
@@ -189,7 +189,7 @@ function initGalaxyScene() {
       row.forEach((k) => {
         const unit = widths[k] || 1;
         const w = keyW * unit + gap * (unit - 1);
-        kbCtx.fillStyle = "rgba(255,255,255,0.95)";
+        kbCtx.fillStyle = "rgba(255,255,255,0.98)";
         kbCtx.shadowColor = "rgba(255,255,255,0.95)";
         kbCtx.shadowBlur = 10;
         kbCtx.font = "600 34px Inter, Arial, sans-serif";
@@ -222,7 +222,7 @@ function initGalaxyScene() {
   keyboardSurface.position.set(0, 0.142, -0.28);
   base.add(keyboardSurface);
 
-  const keyboardGlow = new THREE.PointLight(0xffffff, 0.42, 7);
+  const keyboardGlow = new THREE.PointLight(0xffffff, 0.52, 7);
   keyboardGlow.position.set(0, 0.33, -0.35);
   base.add(keyboardGlow);
 
@@ -233,15 +233,15 @@ function initGalaxyScene() {
 
   const screenPivot = new THREE.Group();
   // Vertical screen frame (real laptop proportions).
-  const screenFrame = new THREE.Mesh(new THREE.BoxGeometry(5.45, 3.45, 0.14), laptopShellMat);
-  const screenInset = new THREE.Mesh(new THREE.BoxGeometry(4.95, 2.95, 0.08), laptopDarkMat);
+  const screenFrame = new THREE.Mesh(new THREE.BoxGeometry(6.1, 3.9, 0.14), laptopShellMat);
+  const screenInset = new THREE.Mesh(new THREE.BoxGeometry(5.55, 3.35, 0.08), laptopDarkMat);
   screenInset.position.set(0, 0.06, 0.01);
   screenFrame.add(screenInset);
 
   // Draw terminal prompt directly on laptop display.
   const termCanvas = document.createElement("canvas");
-  termCanvas.width = isMobile ? 1000 : 1600;
-  termCanvas.height = isMobile ? 1700 : 1000;
+  termCanvas.width = isMobile ? 1000 : 1800;
+  termCanvas.height = isMobile ? 1700 : 1120;
   const termCtx = termCanvas.getContext("2d");
   const termTexture = new THREE.CanvasTexture(termCanvas);
   termTexture.minFilter = THREE.LinearFilter;
@@ -249,7 +249,7 @@ function initGalaxyScene() {
   termTexture.colorSpace = THREE.SRGBColorSpace;
 
   const displayPlane = new THREE.Mesh(
-    new THREE.PlaneGeometry(4.5, 2.55),
+    new THREE.PlaneGeometry(5.05, 3.0),
     new THREE.MeshBasicMaterial({
       map: termTexture,
       transparent: true,
@@ -264,11 +264,11 @@ function initGalaxyScene() {
 
   // Soft screen glow to improve readability in dark scenes.
   const screenGlow = new THREE.Mesh(
-    new THREE.PlaneGeometry(4.62, 2.67),
+    new THREE.PlaneGeometry(5.18, 3.12),
     new THREE.MeshBasicMaterial({
-      color: 0x4ade80,
+      color: 0xffffff,
       transparent: true,
-      opacity: 0.12,
+      opacity: 0.08,
       depthWrite: false,
       depthTest: false,
     })
@@ -279,14 +279,14 @@ function initGalaxyScene() {
   const terminalState = {
     typed: "",
     full: isMobile
-      ? "sabato@console:~$ whoami\nConsulente Informatico\n\nsabato@console:~$ skills\n\n\n- Sviluppo Web\n\n- Automazioni\n\n- Gestione sistemi e infrastrutture IT\n\n- Assistenza hardware e software\n"
-      : "sabato@console:~$ whoami\nConsulente Informatico\n\nsabato@console:~$ skills\n- Sviluppo Web\n- Automazioni\n- Gestione sistemi e infrastrutture IT\n- Assistenza hardware e software\n",
+      ? "sabato@console:~$ whoami\nConsulente Informatico\n\nsabato@console:~$ skills\n\n\n- Sviluppo Web\n\n- Automazioni\n\n- Infrastrutture IT\n\n- Assistenza hw/sw\n"
+      : "sabato@console:~$ whoami\nConsulente Informatico\n\nsabato@console:~$ skills\n- Sviluppo Web\n- Automazioni\n- Infrastrutture IT\n- Assistenza hw/sw\n",
     showCursor: true,
     done: false,
   };
   const logoImage = new Image();
   let logoReady = false;
-  const inlineLogoSvg = `<svg width="680" height="320" viewBox="0 0 680 320" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="spStroke" x1="126" y1="92" x2="286" y2="196" gradientUnits="userSpaceOnUse"><stop stop-color="#4ADE80"/><stop offset="1" stop-color="#22C55E"/></linearGradient></defs><path d="M138 110 Q138 98 150 98 L182 98 Q194 98 194 110 L194 118 Q194 130 182 130 L150 130 Q138 130 138 142 L138 150 Q138 162 150 162 L182 162 Q194 162 194 150" fill="none" stroke="url(#spStroke)" stroke-width="7" stroke-linecap="round"/><path d="M212 162 L212 98 L240 98 Q264 98 264 118 L264 130 Q264 150 240 150 L212 150" fill="none" stroke="url(#spStroke)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="280" cy="158" r="6" fill="#4ADE80" opacity="0.75"/><line x1="308" y1="90" x2="308" y2="182" stroke="rgba(74,222,128,0.35)" stroke-width="1.4"/><text x="328" y="126" font-family="Inter, Arial, sans-serif" font-size="28" font-weight="600" fill="#FFFFFF" letter-spacing="0.8">Sabato Pescatore</text><text x="330" y="154" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="500" fill="#4ADE80" letter-spacing="2.4">CONSULENTE INFORMATICO</text><text x="330" y="178" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="500" fill="rgba(255,255,255,0.72)" letter-spacing="0.5">Web Developer  ·  IT Systems  ·  Hardware &amp; Software</text><line x1="138" y1="188" x2="286" y2="188" stroke="#22C55E" stroke-width="2" stroke-linecap="round" opacity="0.5"/><rect x="138" y="200" width="8" height="8" rx="2" fill="#4ADE80" opacity="0.9"/><rect x="152" y="200" width="8" height="8" rx="2" fill="#4ADE80" opacity="0.6"/><rect x="166" y="200" width="8" height="8" rx="2" fill="#4ADE80" opacity="0.3"/></svg>`;
+  const inlineLogoSvg = `<svg width="680" height="320" viewBox="0 0 680 320" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="spStroke" x1="126" y1="92" x2="286" y2="196" gradientUnits="userSpaceOnUse"><stop stop-color="#F7E5B3"/><stop offset="1" stop-color="#A8873A"/></linearGradient></defs><path d="M138 110 Q138 98 150 98 L182 98 Q194 98 194 110 L194 118 Q194 130 182 130 L150 130 Q138 130 138 142 L138 150 Q138 162 150 162 L182 162 Q194 162 194 150" fill="none" stroke="url(#spStroke)" stroke-width="7" stroke-linecap="round"/><path d="M212 162 L212 98 L240 98 Q264 98 264 118 L264 130 Q264 150 240 150 L212 150" fill="none" stroke="url(#spStroke)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="280" cy="158" r="6" fill="#C9A45A" opacity="0.82"/><line x1="308" y1="90" x2="308" y2="182" stroke="rgba(201,164,90,0.42)" stroke-width="1.4"/><text x="328" y="126" font-family="Inter, Arial, sans-serif" font-size="28" font-weight="600" fill="#FFFFFF" letter-spacing="0.8">Sabato Pescatore</text><text x="330" y="154" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="500" fill="#C9A45A" letter-spacing="2.4">CONSULENTE INFORMATICO</text><text x="330" y="178" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="500" fill="rgba(233,203,132,0.78)" letter-spacing="0.5">Web Developer  ·  IT Systems  ·  Hardware &amp; Software</text><line x1="138" y1="188" x2="286" y2="188" stroke="#A8873A" stroke-width="2" stroke-linecap="round" opacity="0.6"/><rect x="138" y="200" width="8" height="8" rx="2" fill="#C9A45A" opacity="0.9"/><rect x="152" y="200" width="8" height="8" rx="2" fill="#C9A45A" opacity="0.6"/><rect x="166" y="200" width="8" height="8" rx="2" fill="#C9A45A" opacity="0.3"/></svg>`;
   logoImage.src = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(inlineLogoSvg)}`;
   logoImage.onload = () => {
     logoReady = true;
@@ -296,21 +296,24 @@ function initGalaxyScene() {
   const drawTerminal = () => {
     if (!termCtx) return;
     termCtx.clearRect(0, 0, termCanvas.width, termCanvas.height);
-    termCtx.fillStyle = "#0b2117";
+    termCtx.fillStyle = "#000000";
     termCtx.fillRect(0, 0, termCanvas.width, termCanvas.height);
-    termCtx.fillStyle = "rgba(74, 222, 128, 0.22)";
+    termCtx.fillStyle = "rgba(255, 255, 255, 0.2)";
     termCtx.fillRect(0, 0, termCanvas.width, 84);
+    termCtx.strokeStyle = "rgba(255, 255, 255, 0.75)";
+    termCtx.lineWidth = 3;
+    termCtx.strokeRect(2, 2, termCanvas.width - 4, termCanvas.height - 4);
 
-    const titleFontSize = isMobile ? 32 : 36;
-    const bodyFontSize = isMobile ? 45 : 50;
-    const lineStep = isMobile ? 48 : 58;
-    const textStartY = isMobile ? 168 : 152;
-    const textX = isMobile ? 36 : 48;
-    termCtx.fillStyle = "#f1fff6";
+    const titleFontSize = isMobile ? 36 : 50;
+    const bodyFontSize = isMobile ? 56 : 72;
+    const lineStep = isMobile ? 58 : 80;
+    const textStartY = isMobile ? 182 : 178;
+    const textX = isMobile ? 38 : 62;
+    termCtx.fillStyle = "#f5f1e7";
     termCtx.font = `${titleFontSize}px Menlo, Monaco, Consolas, monospace`;
     termCtx.fillText("terminal://sabato-pescatore", textX, 56);
 
-    termCtx.fillStyle = "#dcffe8";
+    termCtx.fillStyle = "#f2eadb";
     termCtx.font = `${bodyFontSize}px Menlo, Monaco, Consolas, monospace`;
     const lines = terminalState.typed.split("\n");
     lines.forEach((line, idx) => {
@@ -327,10 +330,10 @@ function initGalaxyScene() {
     if (terminalState.done) {
       // Keep your chosen size, but auto-center horizontally.
       if (logoReady) {
-        const logoW = isMobile ? 900 : 1000;
-        const logoH = isMobile ? 560 : 650;
+        const logoW = isMobile ? 760 : 840;
+        const logoH = isMobile ? 470 : 540;
         const logoX = (termCanvas.width - logoW) / 2;
-        const logoY = isMobile ? 910 : 510;
+        const logoY = isMobile ? 965 : 730;
         termCtx.drawImage(logoImage, logoX, logoY, logoW, logoH);
       }
     }
@@ -344,46 +347,50 @@ function initGalaxyScene() {
   screenPivot.add(screenFrame);
   laptop.add(base, screenPivot);
   laptop.position.set(0, isMobile ? 0.1 : -0.02, 0);
-  laptop.scale.set(isMobile ? 0.9 : 1.48, isMobile ? 0.9 : 1.48, isMobile ? 0.9 : 1.48);
+  laptop.scale.set(isMobile ? 1.04 : 1.95, isMobile ? 1.04 : 1.95, isMobile ? 1.04 : 1.95);
 
   const heroPhone = isMobile ? new THREE.Group() : null;
   if (heroPhone) {
     heroStage.add(heroPhone);
     const phoneBody = new THREE.Mesh(
       new THREE.BoxGeometry(2.68, 5.38, 0.22),
-      new THREE.MeshPhysicalMaterial({
-        color: 0x0b1f14,
-        metalness: 0.55,
-        roughness: 0.26,
-        clearcoat: 0.8,
-      })
+      laptopShellMat
     );
+    const phoneBezel = new THREE.Mesh(new THREE.PlaneGeometry(2.5, 5.08), laptopDarkMat);
+    phoneBezel.position.set(0, 0, 0.111);
+    phoneBody.add(phoneBezel);
     const phoneScreen = new THREE.Mesh(
-      new THREE.PlaneGeometry(2.32, 4.78),
+      new THREE.PlaneGeometry(2.22, 4.58),
       new THREE.MeshBasicMaterial({
         map: termTexture,
         transparent: true,
         toneMapped: false,
       })
     );
-    phoneScreen.position.set(0, 0, 0.12);
+    phoneScreen.position.set(0, 0, 0.122);
     phoneBody.add(phoneScreen);
     const phoneGlow = new THREE.Mesh(
-      new THREE.PlaneGeometry(2.42, 4.9),
+      new THREE.PlaneGeometry(2.32, 4.7),
       new THREE.MeshBasicMaterial({
-        color: 0x4ade80,
+        color: 0xffffff,
         transparent: true,
-        opacity: 0.08,
+        opacity: 0.09,
         depthWrite: false,
       })
     );
-    phoneGlow.position.set(0, 0, 0.1);
+    phoneGlow.position.set(0, 0, 0.115);
     phoneBody.add(phoneGlow);
     heroPhone.add(phoneBody);
     heroPhone.position.set(0, -0.05, 0.2);
     heroPhone.scale.set(1.18, 1.18, 1.18);
+    heroPhone.visible = true;
   }
   laptop.visible = !isMobile;
+  if (isMobile) {
+    laptop.scale.set(1.02, 1.02, 1.02);
+    laptop.position.set(0, -0.1, 0.28);
+    screenPivot.rotation.x = -0.95;
+  }
 
   const heroForeground = new THREE.Group();
   heroStage.add(heroForeground);
@@ -391,8 +398,8 @@ function initGalaxyScene() {
   // Removed side towers in hero as requested.
 
   // Side HUD rings: keep the effect without crossing the laptop.
-  const ringMatA = new THREE.MeshBasicMaterial({ color: 0x4ade80, transparent: true, opacity: 0.2 });
-  const ringMatB = new THREE.MeshBasicMaterial({ color: 0x22c55e, transparent: true, opacity: 0.16 });
+  const ringMatA = new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.32 });
+  const ringMatB = new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.22 });
   const sideArcGeoA = new THREE.TorusGeometry(2.55, 0.024, 16, 120, Math.PI * 1.08);
   const sideArcGeoB = new THREE.TorusGeometry(2.1, 0.02, 16, 100, Math.PI * 1.04);
 
@@ -428,8 +435,8 @@ function initGalaxyScene() {
     const core = new THREE.Mesh(
       new THREE.OctahedronGeometry(0.42, 0),
       new THREE.MeshStandardMaterial({
-        color: 0x22c55e,
-        emissive: 0x14532d,
+        color: 0xffffff,
+        emissive: 0x222222,
         emissiveIntensity: 0.55,
         roughness: 0.36,
         metalness: 0.2,
@@ -441,7 +448,7 @@ function initGalaxyScene() {
     const ring = new THREE.Mesh(
       new THREE.TorusGeometry(1.15, 0.02, 14, 80),
       new THREE.MeshBasicMaterial({
-        color: 0x4ade80,
+        color: 0xffffff,
         transparent: true,
         opacity: 0.12,
       })
@@ -453,13 +460,13 @@ function initGalaxyScene() {
   });
 
   const ambient = new THREE.AmbientLight(0xffffff, 0.4);
-  const key = new THREE.PointLight(0x22c55e, 1.9, 110);
+  const key = new THREE.PointLight(0xffffff, 1.7, 110);
   key.position.set(1.8, 4.2, 7.5);
-  const fill = new THREE.PointLight(0x4ade80, 1.1, 120);
+  const fill = new THREE.PointLight(0xffffff, 1.0, 120);
   fill.position.set(-5.5, 1.8, 6);
-  const rim = new THREE.PointLight(0x14532d, 1.0, 100);
+  const rim = new THREE.PointLight(0x222222, 1.0, 100);
   rim.position.set(0, 2.5, -7);
-  const topGlow = new THREE.PointLight(0x4ade80, 1.2, 70);
+  const topGlow = new THREE.PointLight(0xffffff, 1.1, 70);
   topGlow.position.set(0, 5.5, 3.8);
   scene.add(ambient, key, fill, rim, topGlow);
 
@@ -481,7 +488,7 @@ function initGalaxyScene() {
     ctx.beginPath();
     ctx.arc(42, headerH / 2, 6, 0, Math.PI * 2);
     ctx.fill();
-    ctx.fillStyle = "#3fb950";
+    ctx.fillStyle = "#ffffff";
     ctx.beginPath();
     ctx.arc(62, headerH / 2, 6, 0, Math.PI * 2);
     ctx.fill();
@@ -490,10 +497,10 @@ function initGalaxyScene() {
     ctx.fillText(title, 88, 32);
     ctx.fillStyle = "#0d1117";
     ctx.fillRect(0, headerH, c.width, c.height - headerH);
-    ctx.strokeStyle = "rgba(74, 222, 128, 0.4)";
+    ctx.strokeStyle = "rgba(255, 255, 255, 0.45)";
     ctx.lineWidth = 2;
     ctx.strokeRect(1, 1, c.width - 2, c.height - 2);
-    ctx.fillStyle = "#7ee787";
+    ctx.fillStyle = "#ffffff";
     ctx.font = "22px Menlo, Monaco, ui-monospace, monospace";
     const lineHeight = 32;
     lines.forEach((line, idx) => {
@@ -528,7 +535,7 @@ function initGalaxyScene() {
       "</html>",
     ]),
     createPromptPanel(6.5, 1.6, -14, "CSS · globals.css", [
-      ":root { --bg: #050505; }",
+      ":root { --bg: #fdfbf7; }",
       ".hero { display: grid; gap: 1rem; }",
       "@media (max-width: 760px) {",
       "  .hero { padding: 1rem; }",
@@ -599,38 +606,25 @@ function initGalaxyScene() {
   let introDone = false;
   const OPEN_LID_X = -0.6;
   const CLOSED_LID_X = -2.95;
-  const OPEN_SCALE = isMobile ? 0.9 : 1.48;
-  const CLOSED_SCALE = isMobile ? 0.74 : 1.18;
+  const OPEN_SCALE = isMobile ? 1.04 : 1.95;
+  const CLOSED_SCALE = isMobile ? 0.88 : 1.5;
   const lerp = (a, b, tValue) => a + (b - a) * tValue;
 
   // Force initial closed state before first render.
   screenPivot.rotation.x = CLOSED_LID_X;
   laptop.scale.set(CLOSED_SCALE, CLOSED_SCALE, CLOSED_SCALE);
   introTl.fromTo(sceneState, { camZ: 24, camY: 1.2 }, { camZ: isMobile ? 7.6 : 6.85, camY: HERO_CAMERA.camY, duration: 2.2 });
-  if (isMobile && heroPhone) {
-    introTl
-      .fromTo(
-        heroPhone.scale,
-        { x: 0.64, y: 0.64, z: 0.64 },
-        { x: 1.18, y: 1.18, z: 1.18, duration: 1.3 },
-        "-=1.35"
-      )
-      .add(() => {
-        introDone = true;
-      });
-  } else {
-    introTl
-      .fromTo(screenPivot.rotation, { x: CLOSED_LID_X }, { x: OPEN_LID_X, duration: 1.4 }, "-=1.5")
-      .fromTo(
-        laptop.scale,
-        { x: 0.9, y: 0.9, z: 0.9 },
-        { x: OPEN_SCALE, y: OPEN_SCALE, z: OPEN_SCALE, duration: 1.25 },
-        "-=1.4"
-      )
-      .add(() => {
-        introDone = true;
-      });
-  }
+  introTl
+    .fromTo(screenPivot.rotation, { x: CLOSED_LID_X }, { x: OPEN_LID_X, duration: 1.4 }, "-=1.5")
+    .fromTo(
+      laptop.scale,
+      { x: isMobile ? 0.9 : 1.2, y: isMobile ? 0.9 : 1.2, z: isMobile ? 0.9 : 1.2 },
+      { x: OPEN_SCALE, y: OPEN_SCALE, z: OPEN_SCALE, duration: 1.25 },
+      "-=1.4"
+    )
+    .add(() => {
+      introDone = true;
+    });
 
   const startTyping = () => {
     let index = 0;
@@ -736,8 +730,8 @@ function initGalaxyScene() {
     // Hide global 3D world while inside hero to avoid unwanted overlays.
     nodeCloud.visible = !inHero;
     links.visible = !inHero;
-    floor.visible = !inHero;
-    floorGrid.visible = !inHero;
+    floor.visible = false;
+    floorGrid.visible = false;
     packets.forEach((packet) => {
       packet.mesh.visible = !inHero && !tunnelMode;
     });
@@ -752,10 +746,12 @@ function initGalaxyScene() {
     }
 
     if (inHero) {
-      if (isMobile && heroPhone) {
-        heroPhone.rotation.y = Math.sin(t * 0.55) * 0.1;
-        heroPhone.rotation.x = -0.08;
-        heroPhone.position.y = -0.16 + Math.sin(t * 0.65) * 0.02;
+      if (isMobile) {
+        if (heroPhone) {
+          heroPhone.rotation.y = Math.sin(t * 0.35) * 0.045;
+          heroPhone.rotation.x = -0.03;
+          heroPhone.position.y = -0.05 + Math.sin(t * 0.6) * 0.018;
+        }
       } else {
         // Keep laptop stable and drive lid by hero scroll progress.
         let closeProgress = 0;
@@ -781,8 +777,8 @@ function initGalaxyScene() {
       rightRingB.rotation.z = t * 0.06;
     } else {
       // Ensure closed state when user leaves hero section.
-      if (isMobile && heroPhone) {
-        heroPhone.rotation.set(-0.08, 0, 0);
+      if (isMobile) {
+        screenPivot.rotation.x = -0.95;
       } else {
         screenPivot.rotation.x = CLOSED_LID_X;
         laptop.scale.set(CLOSED_SCALE, CLOSED_SCALE, CLOSED_SCALE);
@@ -842,7 +838,7 @@ function initGalaxyScene() {
     }
 
     // Keep desktop and keyboard lighting hidden while lid is mostly closed.
-    const lidIsOpenEnough = isMobile ? false : screenPivot.rotation.x > -1.2;
+    const lidIsOpenEnough = isMobile ? true : screenPivot.rotation.x > -1.2;
     displayPlane.visible = lidIsOpenEnough;
     screenGlow.visible = lidIsOpenEnough;
     keyboardSurface.visible = lidIsOpenEnough;
@@ -892,6 +888,32 @@ function initGalaxyScene() {
 function initScrollAnimations() {
   if (!gsapLib || !scrollTriggerLib) return;
 
+  // Section-level transitions on scroll down/up.
+  const sections = gsapLib
+    .utils
+    .toArray("main > section")
+    .filter((section) => section.id !== "hero");
+
+  sections.forEach((section) => {
+    gsapLib.fromTo(
+      section,
+      {
+        opacity: 0,
+      },
+      {
+        opacity: 1,
+        duration: 0.45,
+        ease: "none",
+        scrollTrigger: {
+          trigger: section,
+          start: "top 80%",
+          end: "bottom 20%",
+          toggleActions: "play reverse play reverse",
+        },
+      }
+    );
+  });
+
   // Global reveal pattern.
   gsapLib.utils.toArray(".section-head, .timeline-step, .portfolio-card, .contact-card").forEach((el) => {
     gsapLib.fromTo(
@@ -940,6 +962,63 @@ function initScrollAnimations() {
   }
 
   window.addEventListener("load", () => scrollTriggerLib.refresh());
+}
+
+function initAutomationsEffects() {
+  const section = document.querySelector("#automations-partner");
+  if (!section) return;
+
+  const features = Array.from(section.querySelectorAll(".automations-feature"));
+  const steps = Array.from(section.querySelectorAll(".automations-step"));
+  const shots = Array.from(section.querySelectorAll(".automations-shot"));
+  const brandChip = section.querySelector(".automations-brand__chip");
+
+  if (gsapLib && scrollTriggerLib) {
+    const revealTargets = [...features, ...steps, ...shots];
+    if (brandChip) revealTargets.push(brandChip);
+    gsapLib.fromTo(
+      revealTargets,
+      { y: 20, opacity: 0, filter: "blur(6px)" },
+      {
+        y: 0,
+        opacity: 1,
+        filter: "blur(0px)",
+        duration: 0.7,
+        stagger: 0.07,
+        ease: "power2.out",
+        scrollTrigger: {
+          trigger: section,
+          start: "top 78%",
+          once: true,
+        },
+      }
+    );
+  }
+
+  if (isMobile) return;
+
+  const addTilt = (items, xVar, yVar, maxTilt) => {
+    items.forEach((item) => {
+      item.addEventListener("mousemove", (event) => {
+        const rect = item.getBoundingClientRect();
+        const x = event.clientX - rect.left;
+        const y = event.clientY - rect.top;
+        const centerX = rect.width / 2;
+        const centerY = rect.height / 2;
+        const tiltY = ((x - centerX) / centerX) * maxTilt;
+        const tiltX = -((y - centerY) / centerY) * (maxTilt - 0.5);
+        item.style.setProperty(xVar, `${tiltX.toFixed(2)}deg`);
+        item.style.setProperty(yVar, `${tiltY.toFixed(2)}deg`);
+      });
+      item.addEventListener("mouseleave", () => {
+        item.style.removeProperty(xVar);
+        item.style.removeProperty(yVar);
+      });
+    });
+  };
+
+  addTilt(features, "--ax", "--ay", 4);
+  addTilt(steps, "--sx", "--sy", 3);
 }
 
 function initProcessDynamic() {
@@ -1041,12 +1120,12 @@ function initWorkflowMorph() {
   const cards = Array.from(section.querySelectorAll(".workflow-photo-card"));
   if (!wordEl || !subEl || !steps.length || !cards.length) return;
 
-  const words = ["Create", "Design", "Collaborate", "Go Live"];
+  const words = ["Ascolto le tue esigenze", "Progetto il sito insieme a te", "Sviluppo", "Messa online e supporto"];
   const subs = [
-    "Analisi obiettivi, architettura pagine e posizionamento orientato alle conversioni.",
-    "Interfacce moderne, responsive e ad alto impatto visivo su desktop e mobile.",
-    "Sviluppo in sprint con feedback continuo e massima trasparenza sul progresso.",
-    "Messa online, SEO tecnico, performance tuning e supporto post-lancio.",
+    "Ti faccio domande semplici per capire obiettivi, pubblico e risultati che vuoi ottenere.",
+    "Ti mostro una proposta chiara delle pagine e la miglioriamo con il tuo feedback.",
+    "Realizzo il progetto passo dopo passo e ti aggiorno sempre su cosa sto facendo.",
+    "Pubblico il sito, controllo che sia veloce e resto disponibile per miglioramenti futuri.",
   ];
   const previewImages = [
     "https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?auto=format&fit=crop&w=1200&q=80",
@@ -1206,41 +1285,87 @@ function initAboutSatisfaction() {
 
   if (gsapLib && scrollTriggerLib) {
     const meterState = { progress: 0 };
-    const loopTween = gsapLib.to(meterState, {
-      progress: 100,
-      duration: 1.5,
-      ease: "power2.out",
-      repeat: -1,
-      repeatDelay: 0.55,
-      onUpdate: () => setProgress(meterState.progress),
-    });
-    loopTween.pause();
+    let tween = null;
+    let loopTween = null;
+    const stopTweens = () => {
+      meterState.progress = 0;
+      if (tween) tween.kill();
+      if (loopTween) loopTween.kill();
+      tween = null;
+      loopTween = null;
+    };
+
+    const playToFullThenLoop = () => {
+      stopTweens();
+      setProgress(0);
+      tween = gsapLib.to(meterState, {
+        progress: 100,
+        duration: 1.8,
+        ease: "power2.out",
+        onUpdate: () => setProgress(meterState.progress),
+        onComplete: () => {
+          loopTween = gsapLib.fromTo(
+            meterState,
+            { progress: 88 },
+            {
+              progress: 100,
+              duration: 1.05,
+              ease: "sine.inOut",
+              repeat: -1,
+              yoyo: true,
+              onUpdate: () => setProgress(meterState.progress),
+            }
+          );
+        },
+      });
+    };
 
     scrollTriggerLib.create({
       trigger: "#about",
       start: "top 78%",
       end: "bottom 20%",
-      onEnter: () => loopTween.play(),
-      onLeave: () => loopTween.pause(),
-      onEnterBack: () => loopTween.play(),
-      onLeaveBack: () => loopTween.pause(),
+      onEnter: playToFullThenLoop,
+      onEnterBack: playToFullThenLoop,
+      onLeave: () => {
+        if (tween) tween.pause();
+        if (loopTween) loopTween.pause();
+      },
+      onLeaveBack: () => {
+        stopTweens();
+        setProgress(0);
+      },
     });
+    return;
   }
 
-  if (!isMobile) {
-    bar.addEventListener("mousemove", (event) => {
-      const rect = bar.getBoundingClientRect();
-      const x = (event.clientX - rect.left) / rect.width;
-      setProgress(x * 100);
-    });
-    bar.addEventListener("mouseleave", () => setProgress(0));
-  }
+  setProgress(100);
 }
 
 function initAboutTypewriter() {
   const aboutTitleTyping = document.querySelector("#about-title-typewriter");
   const aboutTyping = document.querySelector("#about-typewriter");
-  if (!aboutTitleTyping && !aboutTyping) return;
+  const aboutBook = document.querySelector(".about-text");
+  if (aboutBook) aboutBook.classList.remove("is-open");
+  if (!aboutTitleTyping && !aboutTyping) {
+    if (aboutBook && gsapLib && scrollTriggerLib) {
+      scrollTriggerLib.create({
+        trigger: "#about",
+        start: "top 78%",
+        onEnter: () => {
+          aboutBook.classList.remove("is-open");
+          window.setTimeout(() => aboutBook.classList.add("is-open"), 60);
+        },
+        onEnterBack: () => {
+          aboutBook.classList.remove("is-open");
+          window.setTimeout(() => aboutBook.classList.add("is-open"), 60);
+        },
+        onLeaveBack: () => {
+          aboutBook.classList.remove("is-open");
+        },
+      });
+    }
+    return;
+  }
   const titleText = aboutTitleTyping?.dataset.fullText || "";
   const bodyText = aboutTyping?.dataset.fullText || "";
   if (!titleText && !bodyText) return;
@@ -1299,6 +1424,7 @@ function initAboutTypewriter() {
       aboutTyping.textContent = "";
       aboutTyping.classList.remove("is-done");
     }
+    if (aboutBook) aboutBook.classList.remove("is-open");
   };
 
   if (gsapLib && scrollTriggerLib) {
@@ -1307,11 +1433,16 @@ function initAboutTypewriter() {
       start: "top 78%",
       onEnter: () => {
         resetTyping();
+        if (aboutBook) window.setTimeout(() => aboutBook.classList.add("is-open"), 60);
         runTyping();
       },
       onEnterBack: () => {
         resetTyping();
+        if (aboutBook) window.setTimeout(() => aboutBook.classList.add("is-open"), 60);
         runTyping();
+      },
+      onLeaveBack: () => {
+        if (aboutBook) aboutBook.classList.remove("is-open");
       },
     });
   } else {
@@ -1319,307 +1450,136 @@ function initAboutTypewriter() {
   }
 }
 
+function initAboutBookFlip() {
+  const layout = document.querySelector("#about-book-layout");
+  const btn = document.querySelector("#about-book-flip-btn");
+  if (!layout || !btn) return;
+
+  btn.addEventListener("click", () => {
+    layout.classList.toggle("is-flipped");
+  });
+}
+
 function initServicesCarousel() {
-  const track = document.querySelector("#services-track");
   const trackInner = document.querySelector("#services-track-inner");
-  const carousel = document.querySelector("#services-carousel");
-  const prev = document.querySelector("#services-prev");
-  const next = document.querySelector("#services-next");
-  const section = document.querySelector("#services");
-  const dots = Array.from(document.querySelectorAll("#services-dots .dot"));
-  if (!track || !prev || !next || !section || !carousel) return;
-
-  const cards = trackInner
-    ? Array.from(trackInner.querySelectorAll(".service-card"))
-    : Array.from(track.querySelectorAll(".service-card"));
-  if (!cards.length) return;
-
-  // Mobile: show all services as a normal vertical list.
-  if (isMobile) {
-    if (trackInner) {
-      trackInner.style.setProperty("--slide-count", "1");
-      trackInner.classList.add("services-track-inner--all");
-      trackInner.style.transform = "";
-      trackInner.style.setProperty("display", "grid");
-      trackInner.style.setProperty("width", "100%");
-      trackInner.style.setProperty("grid-template-columns", "repeat(2, minmax(0, 1fr))");
-      trackInner.style.setProperty("grid-template-rows", "repeat(2, auto)");
-      trackInner.style.setProperty("align-items", "stretch");
-      trackInner.style.setProperty("gap", "1rem");
-    }
-    document.body.classList.add("services-show-all-cards");
-    document.body.classList.remove("services-freeze-bg");
-    document.body.classList.remove("services-tunnel-mode");
-    cards.forEach((card) => {
-      card.style.transform = "none";
-      card.style.opacity = "1";
-      card.style.zIndex = "auto";
-      card.style.pointerEvents = "auto";
-      card.classList.add("is-active");
-      card.classList.remove("is-past");
-    });
-    dots.forEach((dot) => dot.classList.add("is-active"));
-    return;
-  }
-
   if (!trackInner) return;
 
-  const slideCount = cards.length;
-  const slidePct = 100 / slideCount;
-  trackInner.style.setProperty("--slide-count", String(slideCount));
+  const cards = Array.from(trackInner.querySelectorAll(".service-card"));
+  if (!cards.length) return;
 
-  const maxIndex = cards.length - 1;
-  // Prima ~88% scroll = solo carousel (tutte le card 0→ultima). Dopo = solo tunnel senza muovere le card.
-  const CAROUSEL_END_P = 0.88;
-  /** Sopra questa soglia si attiva la griglia 2×2. */
-  const SERVICES_SHOW_ALL_ENTER_P = 0.9;
-  /**
-   * Sotto questa soglia si esce dalla griglia anche senza “scroll su” (es. scroll molto in alto nel carosello).
-   */
-  const SERVICES_SHOW_ALL_RELEASE_P = 0.7;
-  let tunnelStartState = null;
-  /** Latch: resta true finché non si esce dalla griglia o dalla sezione. */
-  let servicesShowAllLatched = false;
-  /** Dopo il primo completamento blocca la sezione in vista finale (no replay). */
-  let servicesSequenceCompleted = false;
-  let lastServicesProgress = 0;
-  const clamp01 = (value) => Math.max(0, Math.min(1, value));
-
-  /** 1 = giù, -1 = su, 0 = fermo / ignoto */
-  const scrollDirFromProgress = (p) => {
-    const eps = 0.00005;
-    const prev = lastServicesProgress;
-    let dir = 0;
-    if (p < prev - eps) dir = -1;
-    else if (p > prev + eps) dir = 1;
-    lastServicesProgress = p;
-    return dir;
-  };
-
-  const syncServicesShowAll = (p, scrollDir) => {
-    const pc = clamp01(p);
-    if (servicesSequenceCompleted) return true;
-    if (pc >= SERVICES_SHOW_ALL_ENTER_P) servicesShowAllLatched = true;
-    else if (pc < SERVICES_SHOW_ALL_RELEASE_P) servicesShowAllLatched = false;
-    else if (scrollDir === -1 && servicesShowAllLatched) {
-      /* Scroll verso l’alto nella “fascia” 0.7–0.9: torna carosello/tunnel (prima restavi bloccato sulla griglia). */
-      servicesShowAllLatched = false;
-    }
-    return servicesShowAllLatched;
-  };
-
-  const render = (progress = 0, scrollDir = 0) => {
-    const p = Math.max(0, Math.min(1, progress));
-    const showAll = syncServicesShowAll(p, scrollDir);
-
-    if (showAll) {
-      /* Evita inner al 400% (4×100%): altrimenti nel track si vede solo ~1/4 = una card. */
-      trackInner.style.setProperty("--slide-count", "1");
-      trackInner.classList.add("services-track-inner--all");
-      trackInner.style.transform = "";
-      /* Forza griglia anche se il CSS non batte il flex: con --slide-count:1 e flex orizzontale le 4 card al 100% mostrano solo la prima. */
-      trackInner.style.setProperty("display", "grid");
-      trackInner.style.setProperty("width", "100%");
-      trackInner.style.setProperty("grid-template-columns", "repeat(2, minmax(0, 1fr))");
-      trackInner.style.setProperty("grid-template-rows", "repeat(2, auto)");
-      trackInner.style.setProperty("align-items", "stretch");
-      trackInner.style.setProperty("gap", "1rem");
-      cards.forEach((card, index) => {
-        card.style.setProperty("--focus", "1");
-        card.style.opacity = "1";
-        card.style.filter = "none";
-        card.style.pointerEvents = "auto";
-        card.classList.add("is-active");
-        card.classList.remove("is-past");
-      });
-      dots.forEach((dot) => dot.classList.add("is-active"));
-      return;
-    }
-
-    trackInner.style.setProperty("--slide-count", String(slideCount));
-    trackInner.classList.remove("services-track-inner--all");
-    trackInner.style.removeProperty("display");
-    trackInner.style.removeProperty("width");
-    trackInner.style.removeProperty("grid-template-columns");
-    trackInner.style.removeProperty("grid-template-rows");
-    trackInner.style.removeProperty("align-items");
-    trackInner.style.removeProperty("gap");
-
-    const rawIndex =
-      p >= CAROUSEL_END_P
-        ? maxIndex
-        : Math.max(0, Math.min(maxIndex, (p / CAROUSEL_END_P) * maxIndex));
-    const currentIndex = Math.min(maxIndex, Math.max(0, Math.round(rawIndex)));
-
-    const focuses = cards.map((_, index) => {
-      const abs = Math.abs(index - rawIndex);
-      return Math.max(0, Math.min(1, 1 - abs * 0.62));
-    });
-    trackInner.style.transform = `translate3d(${-rawIndex * slidePct}%, 0, 0)`;
-
-    cards.forEach((card, index) => {
-      const focus = focuses[index];
-      card.style.setProperty("--focus", focus.toFixed(4));
-      card.style.opacity = "1";
-      card.style.filter = "none";
-      card.style.pointerEvents = index === currentIndex ? "auto" : "none";
-      card.classList.toggle("is-active", focus > 0.52);
-      card.classList.toggle("is-past", index < currentIndex);
-    });
-
-    dots.forEach((dot, i) => {
-      dot.classList.toggle("is-active", i === currentIndex);
-    });
-  };
+  document.body.classList.remove("services-freeze-bg");
+  document.body.classList.remove("services-tunnel-mode");
+  document.body.classList.remove("services-show-all-cards");
+  tunnelSceneOverride = null;
 
   cards.forEach((card) => {
-    card.addEventListener("mousemove", (event) => {
-      const rect = card.getBoundingClientRect();
-      const x = ((event.clientX - rect.left) / rect.width) * 100;
-      const y = ((event.clientY - rect.top) / rect.height) * 100;
-      card.style.setProperty("--mx", `${x}%`);
-      card.style.setProperty("--my", `${y}%`);
-    });
-    card.addEventListener("mouseleave", () => {
-      card.style.removeProperty("--mx");
-      card.style.removeProperty("--my");
-    });
+    card.classList.remove("is-past");
+    card.classList.remove("is-active");
+    card.style.removeProperty("transform");
+    card.style.removeProperty("opacity");
+    card.style.removeProperty("filter");
+    card.style.removeProperty("pointer-events");
   });
 
-  const applyServicesScroll = (p) => {
-    const pc = clamp01(p);
-    const dir = scrollDirFromProgress(pc);
-    const showAll = syncServicesShowAll(pc, dir);
-    if (pc >= SERVICES_SHOW_ALL_ENTER_P) {
-      servicesSequenceCompleted = true;
-      servicesShowAllLatched = true;
-    }
-    document.body.classList.toggle("services-show-all-cards", showAll);
+  const setActiveCard = (activeCard) => {
+    cards.forEach((card) => {
+      card.classList.toggle("is-active", card === activeCard);
+    });
+  };
+  let activeIndex = 0;
+  let autoRotateTimer = null;
+  let isUserInteracting = false;
 
-    if (showAll) {
-      tunnelStartState = null;
-      tunnelSceneOverride = null;
-      document.body.classList.remove("services-freeze-bg");
-      document.body.classList.remove("services-tunnel-mode");
-      render(pc, dir);
-      return;
-    }
-
-    const isCarousel = pc < CAROUSEL_END_P;
-    document.body.classList.toggle("services-freeze-bg", isCarousel);
-    document.body.classList.toggle("services-tunnel-mode", !isCarousel);
-
-    if (isCarousel) {
-      tunnelStartState = null;
-      tunnelSceneOverride = null;
-    } else {
-      if (!tunnelStartState) {
-        tunnelStartState = {
-          camX: sceneState.camX,
-          camY: sceneState.camY,
-          camZ: sceneState.camZ,
-          lookX: sceneState.lookX,
-          lookY: sceneState.lookY,
-          lookZ: sceneState.lookZ,
-        };
-      }
-      const tunnelP = clamp01((pc - CAROUSEL_END_P) / (1 - CAROUSEL_END_P));
-      const eased =
-        typeof gsapLib?.parseEase === "function" ? gsapLib.parseEase("power2.in")(tunnelP) : tunnelP;
-      const m = 0.85;
-      tunnelSceneOverride = {
-        camX: tunnelStartState.camX + eased * 1.1 * m,
-        camY: tunnelStartState.camY - eased * 0.22 * m,
-        camZ: tunnelStartState.camZ - eased * 22 * m,
-        lookX: tunnelStartState.lookX + eased * 0.45 * m,
-        lookY: tunnelStartState.lookY - eased * 0.14 * m,
-        lookZ: tunnelStartState.lookZ - eased * 34 * m,
-      };
-    }
-    render(pc, dir);
+  const resetTilt = (card) => {
+    card.style.removeProperty("--rx");
+    card.style.removeProperty("--ry");
+    card.style.removeProperty("--mx");
+    card.style.removeProperty("--my");
   };
 
-  if (gsapLib && scrollTriggerLib) {
-    scrollTriggerLib.create({
-      // Durante il ciclo card: blocca la pagina sulla zona Servizi.
-      trigger: carousel,
-      start: "top top",
-      end: "+=145%",
-      pin: true,
-      pinSpacing: true,
-      anticipatePin: 1,
-      scrub: true,
-      onEnter: (self) => {
-        applyServicesScroll(self.progress);
-      },
-      onEnterBack: (self) => {
-        applyServicesScroll(self.progress);
-      },
-      onUpdate: (self) => {
-        applyServicesScroll(self.progress);
-      },
-      onLeave: (self) => {
-        if (self.direction > 0) {
-          // Uscendo verso il basso mantieni la vista finale 2x2.
-          servicesShowAllLatched = true;
-          servicesSequenceCompleted = true;
-          document.body.classList.remove("services-freeze-bg");
-          document.body.classList.remove("services-tunnel-mode");
-          document.body.classList.add("services-show-all-cards");
-          render(1, 1);
-          return;
-        }
+  cards.forEach((card, index) => {
+    card.classList.add("is-reveal");
+    card.addEventListener("mouseenter", () => {
+      isUserInteracting = true;
+      activeIndex = index;
+      setActiveCard(card);
+    });
+    card.addEventListener("focusin", () => {
+      isUserInteracting = true;
+      activeIndex = index;
+      setActiveCard(card);
+    });
+    card.addEventListener("mousemove", (event) => {
+      if (isMobile) return;
+      const rect = card.getBoundingClientRect();
+      const x = event.clientX - rect.left;
+      const y = event.clientY - rect.top;
+      const centerX = rect.width / 2;
+      const centerY = rect.height / 2;
+      const rotateY = ((x - centerX) / centerX) * 5.5;
+      const rotateX = -((y - centerY) / centerY) * 4.8;
+      card.style.setProperty("--rx", `${rotateX.toFixed(2)}deg`);
+      card.style.setProperty("--ry", `${rotateY.toFixed(2)}deg`);
+      card.style.setProperty("--mx", `${((x / rect.width) * 100).toFixed(2)}%`);
+      card.style.setProperty("--my", `${((y / rect.height) * 100).toFixed(2)}%`);
+    });
+    card.addEventListener("mouseleave", () => {
+      resetTilt(card);
+      isUserInteracting = false;
+    });
+    card.addEventListener("focusout", () => {
+      const focusedInside = card.contains(document.activeElement);
+      if (!focusedInside) isUserInteracting = false;
+    });
+    if (index === 0) {
+      activeIndex = 0;
+      setActiveCard(card);
+    }
+  });
 
-        servicesShowAllLatched = false;
-        lastServicesProgress = 0;
-        document.body.classList.remove("services-freeze-bg");
-        document.body.classList.remove("services-tunnel-mode");
-        document.body.classList.remove("services-show-all-cards");
-        trackInner.style.setProperty("--slide-count", String(slideCount));
-        trackInner.classList.remove("services-track-inner--all");
-        trackInner.style.removeProperty("display");
-        trackInner.style.removeProperty("width");
-        trackInner.style.removeProperty("grid-template-columns");
-        trackInner.style.removeProperty("grid-template-rows");
-        trackInner.style.removeProperty("align-items");
-        trackInner.style.removeProperty("gap");
-        tunnelStartState = null;
-        tunnelSceneOverride = null;
-        render(0, 0);
+  const rotateActiveCard = () => {
+    if (isUserInteracting || document.hidden) return;
+    activeIndex = (activeIndex + 1) % cards.length;
+    setActiveCard(cards[activeIndex]);
+  };
+
+  const startAutoRotate = () => {
+    if (autoRotateTimer) window.clearInterval(autoRotateTimer);
+    autoRotateTimer = window.setInterval(rotateActiveCard, 2200);
+  };
+
+  trackInner.addEventListener("mouseenter", () => {
+    isUserInteracting = true;
+    trackInner.classList.add("is-paused");
+  });
+
+  trackInner.addEventListener("mouseleave", () => {
+    isUserInteracting = false;
+    trackInner.classList.remove("is-paused");
+  });
+
+  if (gsapLib && scrollTriggerLib) {
+    gsapLib.to(cards, {
+      y: 0,
+      opacity: 1,
+      scale: 1,
+      filter: "blur(0px)",
+      duration: 0.75,
+      ease: "power2.out",
+      stagger: 0.12,
+      scrollTrigger: {
+        trigger: "#services",
+        start: "top 78%",
+        once: true,
       },
-      onLeaveBack: () => {
-        if (servicesSequenceCompleted) {
-          servicesShowAllLatched = true;
-          document.body.classList.remove("services-freeze-bg");
-          document.body.classList.remove("services-tunnel-mode");
-          document.body.classList.add("services-show-all-cards");
-          render(1, 0);
-          return;
-        }
-        servicesShowAllLatched = false;
-        lastServicesProgress = 0;
-        document.body.classList.remove("services-freeze-bg");
-        document.body.classList.remove("services-tunnel-mode");
-        document.body.classList.remove("services-show-all-cards");
-        trackInner.style.setProperty("--slide-count", String(slideCount));
-        trackInner.classList.remove("services-track-inner--all");
-        trackInner.style.removeProperty("display");
-        trackInner.style.removeProperty("width");
-        trackInner.style.removeProperty("grid-template-columns");
-        trackInner.style.removeProperty("grid-template-rows");
-        trackInner.style.removeProperty("align-items");
-        trackInner.style.removeProperty("gap");
-        tunnelStartState = null;
-        tunnelSceneOverride = null;
-        render(0, 0);
+      onStart: () => {
+        cards.forEach((card) => card.classList.remove("is-reveal"));
+        startAutoRotate();
       },
     });
-  }
-
-  render(0, 0);
-
-  if (gsapLib && scrollTriggerLib) {
-    requestAnimationFrame(() => scrollTriggerLib.refresh());
+  } else {
+    cards.forEach((card) => card.classList.remove("is-reveal"));
+    startAutoRotate();
   }
 }
 
@@ -1673,12 +1633,28 @@ function initCardTilt() {
   });
 }
 
+function initNavHomeOnlyOnScroll() {
+  const nav = document.querySelector(".site-nav");
+  if (!nav) return;
+
+  const threshold = 64;
+  const updateNavMode = () => {
+    document.body.classList.toggle("nav-home-only", window.scrollY > threshold);
+  };
+
+  updateNavMode();
+  window.addEventListener("scroll", updateNavMode, { passive: true });
+}
+
 initGalaxyScene();
 initScrollAnimations();
 initProcessDynamic();
 initWorkflowMorph();
 initAboutTypewriter();
+initAboutBookFlip();
 initAboutSatisfaction();
 initServicesCarousel();
+initAutomationsEffects();
 initCounters();
 initCardTilt();
+initNavHomeOnlyOnScroll();

@@ -8,6 +8,11 @@
       name="description"
       content="Sito one-page premium di Sabato Pescatore, consulente informatico specializzato in sviluppo web, automazioni, supporto IT e consulenza."
     />
+    <link rel="icon" type="image/png" href="./image/logo.png?v=1" />
+    <link rel="shortcut icon" href="./image/logo.png?v=1" />
+    <link rel="apple-touch-icon" href="./image/logo.png?v=1" />
+    <link rel="manifest" href="./site.webmanifest" />
+    <meta name="theme-color" content="#0a0a0a" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -42,12 +47,15 @@
     <header class="site-header glass">
       <div class="header-row">
         <a href="#hero" class="brand">
-          <img src="image/logo-sabato-wordmark.svg?v=4" alt="Logo Sabato Pescatore" class="brand-logo" />
+          <img src="image/logo-sabato-wordmark.svg?v=5" alt="Logo Sabato Pescatore" class="brand-logo" />
         </a>
         <nav class="site-nav">
+          <a href="#hero">Home</a>
+          <a href="#about">Chi sono</a>
           <a href="#services">Servizi</a>
-          <a href="#process">Processo</a>
-          <a href="#about">About</a>
+          <a href="#process">Siti Web</a>
+          <a href="#automations-partner">Automazioni</a>
+          <a href="#it-infrastructure">Infrastrutture IT</a>
           <a href="#contact">Contatti</a>
         </nav>
       </div>
@@ -58,7 +66,60 @@
         <div class="hero-overlay"></div>
         <div class="hero-content container">
         </div>
-        <a href="#services" class="hero-scroll" aria-label="Scorri alla sezione servizi"></a>
+      </section>
+
+      <section id="about" class="section container about planet-section">
+        <div class="about-text">
+          <div class="about-book-layout" id="about-book-layout">
+            <div class="about-book-layout__shadow" aria-hidden="true"></div>
+            <div class="about-book-layout__inner">
+              <div class="about-book-layout__spine" aria-hidden="true"></div>
+              <article class="about-page about-page--left">
+                <h2 class="about-page__title-script">Chi sono</h2>
+                <p>
+                  Laureato in informatica, supporto aziende e professionisti nella costruzione di ecosistemi digitali affidabili.
+                  Dal frontend all'infrastruttura, ogni scelta tecnica e guidata da efficienza, manutenzione e valore reale.
+                </p>
+                <figure class="about-page__persona">
+                  <img
+                    class="about-page__profile"
+                    src="image/about-me-working.png"
+                    alt="Professionista al computer che rappresenta Sabato Pescatore"
+                    loading="lazy"
+                  />
+                </figure>
+              </article>
+              <article class="about-page about-page--right">
+                <p class="about-tech-title">Linguaggi e tecnologie utilizzati</p>
+                <div class="about-tech-grid">
+                  <span class="about-tech-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" alt="HTML5" loading="lazy" />HTML5</span>
+                  <span class="about-tech-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" alt="CSS3" loading="lazy" />CSS3</span>
+                  <span class="about-tech-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" alt="JavaScript" loading="lazy" />JavaScript</span>
+                  <span class="about-tech-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typescript/typescript-original.svg" alt="TypeScript" loading="lazy" />TypeScript</span>
+                  <span class="about-tech-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg" alt="React" loading="lazy" />React</span>
+                  <span class="about-tech-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nextjs/nextjs-original.svg" alt="Next.js" loading="lazy" />Next.js</span>
+                  <span class="about-tech-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg" alt="Node.js" loading="lazy" />Node.js</span>
+                  <span class="about-tech-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/php/php-original.svg" alt="PHP" loading="lazy" />PHP</span>
+                  <span class="about-tech-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg" alt="MySQL" loading="lazy" />MySQL</span>
+                  <span class="about-tech-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/wordpress/wordpress-plain.svg" alt="WordPress" loading="lazy" />WordPress</span>
+                  <span class="about-tech-item"><img src="https://cdn.simpleicons.org/shopify/95BF47" alt="Shopify" loading="lazy" />Shopify</span>
+                  <span class="about-tech-item"><img src="https://cdn.simpleicons.org/framer/111111" alt="Framer" loading="lazy" />Framer</span>
+                  <span class="about-tech-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg" alt="Git" loading="lazy" />Git</span>
+                </div>
+              </article>
+            </div>
+          </div>
+          <div class="about-satisfaction glass" role="img" aria-label="Clienti soddisfatti al 100 percento">
+            <div class="about-satisfaction-head">
+              <span class="about-satisfaction-label">Clienti soddisfatti</span>
+              <span class="about-satisfaction-value" id="about-satisfaction-value">100%</span>
+            </div>
+            <div class="about-satisfaction-track" id="about-satisfaction-track">
+              <span class="about-satisfaction-fill" id="about-satisfaction-fill"></span>
+            </div>
+          </div>
+
+        </div>
       </section>
 
       <section id="services" class="section container planet-section">
@@ -138,9 +199,9 @@
           <div class="workflow-morph__top">
             <div class="workflow-morph__headline">
               <p class="workflow-morph__tag">WORKFLOW WEB</p>
-              <h2 id="workflow-title" class="workflow-morph__word" aria-live="polite">Create</h2>
+              <h2 id="workflow-title" class="workflow-morph__word" aria-live="polite">Ascolto le tue esigenze</h2>
               <p class="workflow-morph__sub" id="workflow-morph-sub">
-                Analisi obiettivi, architettura pagine e posizionamento orientato alle conversioni.
+                Ti faccio domande semplici per capire obiettivi, pubblico e risultati che vuoi ottenere.
               </p>
             </div>
             <div class="workflow-morph__preview" aria-hidden="true">
@@ -151,10 +212,10 @@
               ></div>
             </div>
             <div class="workflow-morph__steps">
-              <button class="workflow-step active" data-step="0" type="button"><span class="workflow-step__dot"></span><span class="workflow-step__text">Create</span></button>
-              <button class="workflow-step" data-step="1" type="button"><span class="workflow-step__dot"></span><span class="workflow-step__text">Design</span></button>
-              <button class="workflow-step" data-step="2" type="button"><span class="workflow-step__dot"></span><span class="workflow-step__text">Collaborate</span></button>
-              <button class="workflow-step" data-step="3" type="button"><span class="workflow-step__dot"></span><span class="workflow-step__text">Go Live</span></button>
+              <button class="workflow-step active" data-step="0" type="button"><span class="workflow-step__dot"></span><span class="workflow-step__text">Ascolto</span></button>
+              <button class="workflow-step" data-step="1" type="button"><span class="workflow-step__dot"></span><span class="workflow-step__text">Progetto</span></button>
+              <button class="workflow-step" data-step="2" type="button"><span class="workflow-step__dot"></span><span class="workflow-step__text">Sviluppo</span></button>
+              <button class="workflow-step" data-step="3" type="button"><span class="workflow-step__dot"></span><span class="workflow-step__text">Pubblico</span></button>
             </div>
           </div>
 
@@ -169,8 +230,8 @@
               <div class="workflow-photo-card__overlay"></div>
               <div class="workflow-photo-card__body">
                 <p class="workflow-photo-card__num">01 - STRATEGIA</p>
-                <h3 class="workflow-photo-card__title">Create</h3>
-                <p class="workflow-photo-card__desc">Analisi obiettivi e architettura pagine orientata alle conversioni.</p>
+                <h3 class="workflow-photo-card__title">Ascolto le tue esigenze</h3>
+                <p class="workflow-photo-card__desc">Ti faccio domande semplici per capire obiettivi, pubblico e risultati che vuoi ottenere.</p>
               </div>
             </article>
 
@@ -184,8 +245,8 @@
               <div class="workflow-photo-card__overlay"></div>
               <div class="workflow-photo-card__body">
                 <p class="workflow-photo-card__num">02 - DESIGN + UX</p>
-                <h3 class="workflow-photo-card__title">Design</h3>
-                <p class="workflow-photo-card__desc">Interfacce moderne, responsive e ad alto impatto visivo.</p>
+                <h3 class="workflow-photo-card__title">Progetto il sito insieme a te</h3>
+                <p class="workflow-photo-card__desc">Ti mostro una proposta chiara delle pagine e la miglioriamo con il tuo feedback.</p>
               </div>
             </article>
 
@@ -199,8 +260,8 @@
               <div class="workflow-photo-card__overlay"></div>
               <div class="workflow-photo-card__body">
                 <p class="workflow-photo-card__num">03 - SVILUPPO</p>
-                <h3 class="workflow-photo-card__title">Collaborate</h3>
-                <p class="workflow-photo-card__desc">Sprint rapidi con feedback continuo e massima trasparenza.</p>
+                <h3 class="workflow-photo-card__title">Sviluppo</h3>
+                <p class="workflow-photo-card__desc">Realizzo il progetto passo dopo passo e ti aggiorno sempre su cosa sto facendo.</p>
               </div>
             </article>
 
@@ -214,54 +275,163 @@
               <div class="workflow-photo-card__overlay"></div>
               <div class="workflow-photo-card__body">
                 <p class="workflow-photo-card__num">04 - LANCIO</p>
-                <h3 class="workflow-photo-card__title">Go Live</h3>
-                <p class="workflow-photo-card__desc">SEO tecnico, performance tuning e supporto evolutivo.</p>
+                <h3 class="workflow-photo-card__title">Messa online e supporto</h3>
+                <p class="workflow-photo-card__desc">Pubblico il sito, controllo che sia veloce e resto disponibile per miglioramenti futuri.</p>
               </div>
             </article>
           </div>
         </div>
       </section>
 
-      <section id="about" class="section container about planet-section">
-        <div class="about-text">
-          <p class="eyebrow">About</p>
-          <h2
-            class="about-typewriter about-typewriter--title"
-            id="about-title-typewriter"
-            data-full-text="Competenze tecniche al servizio dei risultati"
-          ></h2>
-          <p
-            class="about-typewriter"
-            id="about-typewriter"
-            data-full-text="Laureato in informatica, supporto aziende e professionisti nella costruzione di ecosistemi digitali affidabili. Dal frontend all'infrastruttura, ogni scelta tecnica e guidata da efficienza, manutenzione e valore reale."
-          ></p>
-          <div class="about-satisfaction glass" role="img" aria-label="Clienti soddisfatti al 100 percento">
-            <div class="about-satisfaction-head">
-              <span class="about-satisfaction-label">Clienti soddisfatti</span>
-              <span class="about-satisfaction-value" id="about-satisfaction-value">100%</span>
-            </div>
-            <div class="about-satisfaction-track" id="about-satisfaction-track">
-              <span class="about-satisfaction-fill" id="about-satisfaction-fill"></span>
-            </div>
-            <p class="about-satisfaction-note">Passa il mouse sulla barra per esplorarla</p>
+      <section id="automations-partner" class="section container automations-partner-section planet-section" aria-labelledby="automations-title">
+        <div class="automations-partner glass">
+          <div class="automations-partner__head">
+            <p class="eyebrow">Automazioni</p>
+            <h2 id="automations-title">Automazioni pratiche progettate per far cresce il tuo buiness</h2>
+            <p class="automations-partner__lead">
+              Per i progetti di automazione collaboro con
+              <a href="https://automy.it" target="_blank" rel="noopener noreferrer">automy.it</a>,
+              partner specializzato in flussi AI e operativi per il mercato italiano.
+              L'obiettivo e semplice: meno attivita ripetitive, piu tempo su clienti e risultati.
+            </p>
           </div>
 
-          <div class="about-tech">
-            <p class="about-tech-title">Linguaggi e tecnologie utilizzati</p>
-            <div class="about-tech-grid">
-              <span class="about-tech-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" alt="HTML5" loading="lazy" />HTML5</span>
-              <span class="about-tech-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" alt="CSS3" loading="lazy" />CSS3</span>
-              <span class="about-tech-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" alt="JavaScript" loading="lazy" />JavaScript</span>
-              <span class="about-tech-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typescript/typescript-original.svg" alt="TypeScript" loading="lazy" />TypeScript</span>
-              <span class="about-tech-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg" alt="React" loading="lazy" />React</span>
-              <span class="about-tech-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nextjs/nextjs-original.svg" alt="Next.js" loading="lazy" />Next.js</span>
-              <span class="about-tech-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg" alt="Node.js" loading="lazy" />Node.js</span>
-              <span class="about-tech-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/php/php-original.svg" alt="PHP" loading="lazy" />PHP</span>
-              <span class="about-tech-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg" alt="MySQL" loading="lazy" />MySQL</span>
-              <span class="about-tech-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/wordpress/wordpress-plain.svg" alt="WordPress" loading="lazy" />WordPress</span>
-              <span class="about-tech-item"><img src="https://cdn.simpleicons.org/shopify/95BF47" alt="Shopify" loading="lazy" />Shopify</span>
-              <span class="about-tech-item"><img src="https://cdn.simpleicons.org/framer/ffffff" alt="Framer" loading="lazy" />Framer</span>
-              <span class="about-tech-item"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg" alt="Git" loading="lazy" />Git</span>
+          <div class="automations-partner__grid">
+            <article class="automations-feature">
+              <span class="automations-feature__icon" aria-hidden="true">01</span>
+              <h3>Flussi gia pronti e personalizzabili</h3>
+              <p>
+                Attiviamo automazioni concrete partendo da processi reali: pubblicazione annunci,
+                raccolta contatti, messaggi automatici e follow-up clienti.
+              </p>
+            </article>
+            <article class="automations-feature">
+              <span class="automations-feature__icon" aria-hidden="true">02</span>
+              <h3>AI al servizio delle vendite</h3>
+              <p>
+                Assistenti AI e sequenze automatiche lavorano 24/7 per qualificare richieste,
+                mantenere il contatto e aumentare conversioni e fidelizzazione.
+              </p>
+            </article>
+            <article class="automations-feature">
+              <span class="automations-feature__icon" aria-hidden="true">03</span>
+              <h3>Setup guidato, senza complessita</h3>
+              <p>
+                Analizziamo il tuo modo di lavorare, configuriamo i flussi e monitoriamo i risultati
+                con metriche chiare su tempo risparmiato e performance operative.
+              </p>
+            </article>
+          </div>
+
+          <div class="automations-brand">
+            <div class="automations-brand__chip">
+              <img src="image/automy-robot.svg" alt="Logo partner Automy" loading="lazy" />
+              <div>
+                <p class="automations-brand__label">Partner tecnologico</p>
+                <p class="automations-brand__name">Automy.it - Automazioni AI per aziende</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="automations-shots" aria-label="Visual ufficiali Automy">
+            <article class="automations-shot">
+              <video autoplay muted loop playsinline preload="metadata" aria-label="Video automazione 4">
+                <source src="videos/automazione-4.mp4" type="video/mp4" />
+              </video>
+            </article>
+            <article class="automations-shot">
+              <video autoplay muted loop playsinline preload="metadata" aria-label="Video automazione 2">
+                <source src="videos/automazione-2.mp4" type="video/mp4" />
+              </video>
+            </article>
+            <article class="automations-shot">
+              <video autoplay muted loop playsinline preload="metadata" aria-label="Video automazione immobiliare">
+                <source src="videos/automazione-imm.mp4" type="video/mp4" />
+              </video>
+            </article>
+          </div>
+
+          <div class="automations-partner__flow" aria-label="Flusso operativo automazioni">
+            <div class="automations-step">
+              <p class="automations-step__kicker">Step 1</p>
+              <h4>Analisi dei processi</h4>
+              <p>Mappiamo attivita ripetitive e colli di bottiglia da automatizzare subito.</p>
+            </div>
+            <div class="automations-step">
+              <p class="automations-step__kicker">Step 2</p>
+              <h4>Implementazione smart</h4>
+              <p>Colleghiamo strumenti e canali, attivando flussi automatici su misura.</p>
+            </div>
+            <div class="automations-step">
+              <p class="automations-step__kicker">Step 3</p>
+              <h4>Ottimizzazione continua</h4>
+              <p>Misuriamo i risultati e miglioriamo il sistema per renderlo sempre piu efficace.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="it-infrastructure" class="section container it-infra-section planet-section" aria-labelledby="it-infra-title">
+        <div class="it-infra-panel glass">
+          <div class="it-infra-head">
+            <p class="eyebrow">Gestione e infrastrutture IT</p>
+            <h2 id="it-infra-title">Infrastruttura stabile, sicura e pronta a scalare</h2>
+            <p>
+              Gestisco server, rete e servizi critici con un approccio pratico: monitoraggio continuo,
+              interventi rapidi e strategie preventive per ridurre downtime e rischi operativi.
+            </p>
+          </div>
+
+          <div class="it-infra-layout">
+            <article class="it-infra-hero-card">
+              <img
+                src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1600&q=80"
+                alt="Sala server e infrastruttura IT monitorata"
+                loading="lazy"
+              />
+              <div class="it-infra-hero-card__overlay">
+                <p class="it-infra-hero-card__kicker">Operations</p>
+                <h3>Controllo centralizzato della tua infrastruttura</h3>
+                <p>Dashboard, alert e procedure operative per mantenere i sistemi sempre sotto controllo.</p>
+              </div>
+            </article>
+
+            <div class="it-infra-cards">
+              <article class="it-infra-card">
+                <img
+                  src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1200&q=80"
+                  alt="Gestione server e servizi mission critical"
+                  loading="lazy"
+                />
+                <div class="it-infra-card__body">
+                  <h4>Server e servizi</h4>
+                  <p>Setup, aggiornamenti e continuita operativa su ambienti cloud e on-premise.</p>
+                </div>
+              </article>
+
+              <article class="it-infra-card">
+                <img
+                  src="https://images.unsplash.com/photo-1520869562399-e772f042f422?auto=format&fit=crop&w=1200&q=80"
+                  alt="Protezione rete e sicurezza informatica aziendale"
+                  loading="lazy"
+                />
+                <div class="it-infra-card__body">
+                  <h4>Sicurezza e networking</h4>
+                  <p>Firewall, segmentazione rete, policy di accesso e protezione proattiva.</p>
+                </div>
+              </article>
+
+              <article class="it-infra-card">
+                <img
+                  src="https://images.unsplash.com/photo-1461749280684-dccba630e2f6?auto=format&fit=crop&w=1200&q=80"
+                  alt="Backup e disaster recovery per dati aziendali"
+                  loading="lazy"
+                />
+                <div class="it-infra-card__body">
+                  <h4>Backup e disaster recovery</h4>
+                  <p>Piani di recupero testati, backup affidabili e tempi di ripristino ridotti.</p>
+                </div>
+              </article>
             </div>
           </div>
         </div>
@@ -309,7 +479,7 @@
       <div class="container site-footer-grid">
         <div>
           <a href="#hero" class="footer-brand">
-            <img src="image/logo-sabato-wordmark.svg?v=4" alt="Logo Sabato Pescatore" class="footer-brand-logo" />
+            <img src="image/logo-sabato-wordmark.svg?v=5" alt="Logo Sabato Pescatore" class="footer-brand-logo" />
           </a>
           <p class="footer-caption">Sviluppo siti web, infrastrutture IT, automazioni e assistenza hardware/software.</p>
         </div>
@@ -327,6 +497,8 @@
           <div class="footer-bottom-links">
             <a href="#services">Servizi</a>
             <a href="#process">Workflow</a>
+            <a href="#automations-partner">Automazioni</a>
+            <a href="#it-infrastructure">Infrastrutture IT</a>
             <a href="#about">About</a>
             <a href="#contact">Contatti</a>
           </div>

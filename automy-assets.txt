@@ -1,0 +1,11 @@
+/icon.svg?icon.b7dd49dd.svg
+/logo.svg
+/robot.svg
+/saluto.png
+https://schema.org
+https://schema.org\\\
+https://www.automy.it
+https://www.automy.it/og.png
+https://www.automy.it/og.png\
+https://www.automy.it\
+https://www.automy.it\\\

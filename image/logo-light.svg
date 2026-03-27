@@ -1,0 +1,9 @@
+<svg width="280" height="56" viewBox="0 0 280 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect x="0.5" y="0.5" width="55" height="55" rx="12" fill="#FDFBF7" stroke="#D4C9B8" stroke-width="1"/>
+  <text x="28" y="41" text-anchor="middle" font-family="Syne,Georgia,serif" font-size="34" font-weight="800" fill="#0A0A0A" letter-spacing="-5">SP</text>
+  <line x1="39" y1="4" x2="22" y2="52" stroke="#A8873A" stroke-width="2.8" stroke-linecap="round"/>
+  <line x1="46" y1="4" x2="29" y2="52" stroke="#A8873A" stroke-width="1.2" stroke-linecap="round" opacity="0.35"/>
+  <line x1="72" y1="12" x2="72" y2="44" stroke="#D4C9B8" stroke-width="1"/>
+  <text x="84" y="30" font-family="Syne,Georgia,serif" font-size="17" font-weight="700" fill="#0A0A0A" letter-spacing="-0.3">Sabato Pescatore</text>
+  <text x="85" y="44" font-family="DM Sans,Arial,sans-serif" font-size="8.5" font-weight="400" fill="#A8873A" letter-spacing="2.5">CONSULENTE INFORMATICO</text>
+</svg>

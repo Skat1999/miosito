@@ -198,7 +198,7 @@ img {
 
 .brand-logo {
   width: auto;
-  height: 100px;
+  height: 84px;
   border-radius: 0;
   box-shadow: none;
   filter: brightness(1.08) saturate(1.05);
@@ -1252,6 +1252,8 @@ p {
 
 .about-page .about-tech-item {
   margin: 0;
+  display: flex;
+  align-items: center;
   padding: 0.35rem 0.45rem;
   border-radius: 10px;
   border: 1px solid rgba(20, 20, 20, 0.14);
@@ -1266,6 +1268,22 @@ p {
 .about-page .about-tech-item img {
   width: 18px;
   height: 18px;
+  transform: none;
+  filter: none;
+}
+
+/* Keep tech logos stable in the book section on hover. */
+.about-page .about-tech-item:hover {
+  transform: none;
+  background: rgba(255, 255, 255, 0.94);
+  color: #111111;
+  box-shadow: none;
+  z-index: auto;
+}
+
+.about-page .about-tech-item:hover img {
+  transform: none;
+  filter: none;
 }
 
 .about-book-layout__flip-btn {
@@ -2259,7 +2277,7 @@ p {
 }
 
 .footer-brand-logo {
-  height: 100px;
+  height: 84px;
   width: auto;
   filter: brightness(1.08) saturate(1.05);
   display: block;
@@ -2427,7 +2445,7 @@ p {
   }
 
   .brand-logo {
-    height: 78px;
+    height: 66px;
   }
 
   .hero {
@@ -2673,7 +2691,7 @@ p {
   }
 
   .footer-brand-logo {
-    height: 72px;
+    height: 60px;
   }
 
   .footer-caption {

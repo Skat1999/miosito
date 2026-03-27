@@ -1,0 +1,6 @@
+<svg width="256" height="256" viewBox="0 0 72 72" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect x="1" y="1" width="70" height="70" rx="16" fill="#FDFBF7" stroke="#D4C9B8" stroke-width="1.5"/>
+  <text x="36" y="52" text-anchor="middle" font-family="Syne,Georgia,serif" font-size="44" font-weight="800" fill="#0A0A0A" letter-spacing="-7">SP</text>
+  <line x1="50" y1="5" x2="28" y2="67" stroke="#A8873A" stroke-width="3.5" stroke-linecap="round"/>
+  <line x1="58" y1="5" x2="36" y2="67" stroke="#A8873A" stroke-width="1.5" stroke-linecap="round" opacity="0.35"/>
+</svg>

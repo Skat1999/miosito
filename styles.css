@@ -198,7 +198,8 @@ img {
 
 .brand-logo {
   width: auto;
-  height: 84px;
+  height: 78px;
+  transform: translateY(3px);
   border-radius: 0;
   box-shadow: none;
   filter: brightness(1.08) saturate(1.05);
@@ -522,11 +523,18 @@ h1 {
   font-size: clamp(2.2rem, 5.2vw, 3.3rem);
   font-weight: 800;
   color: #ffffff;
+  overflow-wrap: normal;
+  word-break: normal;
+  hyphens: none;
 }
 
 .workflow-morph__word span {
   display: inline-block;
   transition: opacity 0.15s, transform 0.15s;
+}
+
+.workflow-morph__word .wf-word-token {
+  white-space: nowrap;
 }
 
 .workflow-morph__sub {
@@ -2254,6 +2262,34 @@ p {
   width: fit-content;
 }
 
+.contact-consent__row {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 0.9rem;
+}
+
+.contact-consent__row input[type="checkbox"] {
+  width: 1rem;
+  min-width: 1rem;
+  height: 1rem;
+  padding: 0;
+  margin: 0.22rem 0 0;
+  border-radius: 4px;
+  accent-color: var(--color-accent);
+  flex-shrink: 0;
+}
+
+.contact-consent__row a {
+  color: var(--color-accent);
+  text-decoration: none;
+}
+
+.contact-consent__row a:hover {
+  color: var(--color-accent-light);
+}
+
 .site-footer {
   margin-top: 3rem;
   border-top: 1px solid rgba(255, 255, 255, 0.08);
@@ -2302,6 +2338,13 @@ p {
 .footer-links {
   display: grid;
   gap: 0.36rem;
+}
+
+.footer-service-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  align-items: center;
 }
 
 .footer-links a {
@@ -2361,6 +2404,101 @@ p {
 }
 
 .footer-bottom-links a:hover {
+  color: var(--color-accent-light);
+}
+
+.cookie-reset-link {
+  border: 1px solid rgba(168, 135, 58, 0.45);
+  background: rgba(168, 135, 58, 0.12);
+  color: var(--color-accent);
+  border-radius: 999px;
+  padding: 0.2rem 0.7rem;
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+
+.cookie-reset-link:hover {
+  color: var(--color-accent-light);
+  border-color: rgba(206, 173, 101, 0.65);
+}
+
+.cookie-banner-wrap {
+  position: fixed;
+  left: 1rem;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 2000;
+  display: flex;
+  justify-content: center;
+}
+
+.cookie-banner {
+  width: min(760px, 100%);
+  border-radius: 14px;
+  border: 1px solid rgba(168, 135, 58, 0.4);
+  background: linear-gradient(150deg, rgba(10, 10, 10, 0.95), rgba(28, 24, 18, 0.96));
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+  padding: 1rem 1rem 0.9rem;
+}
+
+.cookie-banner__title {
+  margin: 0;
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.cookie-banner__text {
+  margin: 0.35rem 0 0;
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 0.92rem;
+}
+
+.cookie-banner__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 0.8rem;
+}
+
+.cookie-btn {
+  border-radius: 999px;
+  min-height: 2.4rem;
+  padding: 0 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid transparent;
+}
+
+.cookie-btn--primary {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+  color: #0f0f0f;
+}
+
+.cookie-btn--primary:hover {
+  background: var(--color-accent-light);
+  border-color: var(--color-accent-light);
+}
+
+.cookie-btn--ghost {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.26);
+  color: #ffffff;
+}
+
+.cookie-btn--ghost:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.cookie-banner__link {
+  display: inline-block;
+  margin-top: 0.6rem;
+  color: var(--color-accent);
+  font-size: 0.86rem;
+  text-decoration: none;
+}
+
+.cookie-banner__link:hover {
   color: var(--color-accent-light);
 }
 
@@ -2445,7 +2583,8 @@ p {
   }
 
   .brand-logo {
-    height: 66px;
+    height: 62px;
+    transform: translateY(2px);
   }
 
   .hero {
@@ -2472,6 +2611,19 @@ p {
   .workflow-morph__top {
     flex-direction: column;
     gap: 18px;
+  }
+
+  .workflow-morph__word {
+    font-size: clamp(1.95rem, 9vw, 2.35rem);
+    line-height: 1.06;
+  }
+
+  .workflow-photo-card__title {
+    font-size: 1rem;
+    line-height: 1.2;
+    overflow-wrap: normal;
+    word-break: normal;
+    hyphens: none;
   }
 
   .workflow-morph__preview {
@@ -2710,6 +2862,20 @@ p {
 
   .footer-bottom-links {
     gap: 0.7rem;
+  }
+
+  .cookie-banner-wrap {
+    left: 0.55rem;
+    right: 0.55rem;
+    bottom: 0.55rem;
+  }
+
+  .cookie-banner {
+    padding: 0.85rem;
+  }
+
+  .cookie-banner__text {
+    font-size: 0.88rem;
   }
 
 }

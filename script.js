@@ -1169,6 +1169,23 @@ function initWorkflowMorph() {
     }, 170);
   };
 
+  const toAnimatedWordTokens = (text, dir = 1) =>
+    text
+      .trim()
+      .split(/\s+/)
+      .map(
+        (word) =>
+          `<span class="wf-word-token" style="opacity:0;transform:translateY(${8 * dir}px)">${word}</span>`
+      )
+      .join(" ");
+
+  const toWordTokens = (text) =>
+    text
+      .trim()
+      .split(/\s+/)
+      .map((word) => `<span class="wf-word-token">${word}</span>`)
+      .join(" ");
+
   const morphTo = (nextIndex) => {
     if (nextIndex === currentIndex || animating) return;
     if (animating) return;
@@ -1191,13 +1208,7 @@ function initWorkflowMorph() {
 
     window.setTimeout(() => {
       const nextWord = words[nextIndex];
-      wordEl.innerHTML = nextWord
-        .split("")
-        .map(
-          (char) =>
-            `<span style="opacity:0;transform:translateY(${8 * dir}px)">${char === " " ? "&nbsp;" : char}</span>`
-        )
-        .join("");
+      wordEl.innerHTML = toAnimatedWordTokens(nextWord, dir);
       Array.from(wordEl.querySelectorAll("span")).forEach((charEl, i) => {
         window.setTimeout(() => {
           charEl.style.opacity = "1";
@@ -1218,10 +1229,7 @@ function initWorkflowMorph() {
   };
 
   const seedWord = (value) => {
-    wordEl.innerHTML = value
-      .split("")
-      .map((char) => `<span>${char === " " ? "&nbsp;" : char}</span>`)
-      .join("");
+    wordEl.innerHTML = toWordTokens(value);
   };
 
   const startAuto = () => {

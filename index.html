@@ -6,14 +6,47 @@
     <title>Sabato Pescatore | Consulente Informatico</title>
     <meta
       name="description"
-      content="Sito one-page premium di Sabato Pescatore, consulente informatico specializzato in sviluppo web, automazioni, supporto IT e consulenza."
+      content="Sabato Pescatore, consulente informatico specializzato in sviluppo web, automazioni, supporto IT e consulenza."
     />
-    <link rel="icon" type="image/svg+xml" href="/image/icon-dark.svg?v=1" />
-    <link rel="icon" type="image/svg+xml" media="(prefers-color-scheme: dark)" href="/image/icon-dark.svg?v=1" />
-    <link rel="icon" type="image/svg+xml" media="(prefers-color-scheme: light)" href="/image/icon-light.svg?v=1" />
-    <link rel="shortcut icon" href="/image/icon-dark.svg?v=1" />
-    <link rel="apple-touch-icon" href="/image/icon-light.svg?v=1" />
-    <link rel="manifest" href="/site.webmanifest?v=4" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <link rel="canonical" href="https://sabatopescatore.it/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://sabatopescatore.it/" />
+    <meta property="og:title" content="Sabato Pescatore | Consulente Informatico" />
+    <meta
+      property="og:description"
+      content="Sabato Pescatore, consulente informatico specializzato in sviluppo web, automazioni, supporto IT e consulenza."
+    />
+    <meta property="og:site_name" content="Sabato Pescatore" />
+    <meta property="og:image" content="https://sabatopescatore.it/image/favicon-sp-gold-192.png?v=2" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content="https://sabatopescatore.it/" />
+    <meta name="twitter:title" content="Sabato Pescatore | Consulente Informatico" />
+    <meta
+      name="twitter:description"
+      content="Sabato Pescatore, consulente informatico specializzato in sviluppo web, automazioni, supporto IT e consulenza."
+    />
+    <meta name="twitter:image" content="https://sabatopescatore.it/image/favicon-sp-gold-192.png?v=2" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "ProfessionalService",
+        "name": "Sabato Pescatore",
+        "url": "https://sabatopescatore.it/",
+        "image": "https://sabatopescatore.it/image/favicon-sp-gold-192.png?v=2",
+        "description": "Consulente informatico specializzato in sviluppo web, ai, infrastrutture IT e consulenza.",
+        "email": "info@sabatopescatore.it",
+        "areaServed": "IT"
+      }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="/image/icon-dark.svg?v=2" />
+    <link rel="icon" type="image/svg+xml" media="(prefers-color-scheme: dark)" href="/image/icon-dark.svg?v=2" />
+    <link rel="icon" type="image/svg+xml" media="(prefers-color-scheme: light)" href="/image/icon-light.svg?v=2" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/image/favicon-sp-gold-32.png?v=2" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/image/favicon-sp-gold-192.png?v=2" />
+    <link rel="shortcut icon" href="/image/favicon-sp-gold-32.png?v=2" />
+    <link rel="apple-touch-icon" href="/image/favicon-sp-gold-192.png?v=2" />
+    <link rel="manifest" href="/site.webmanifest?v=5" />
     <meta name="theme-color" content="#0a0a0a" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -21,6 +54,7 @@
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
+    <script src="https://www.google.com/recaptcha/api.js" async defer></script>
     <link rel="stylesheet" href="./styles.css" />
   </head>
   <body>
@@ -49,7 +83,7 @@
     <header class="site-header glass">
       <div class="header-row">
         <a href="#hero" class="brand">
-          <img src="image/logo-dark.svg?v=1" alt="Logo Sabato Pescatore" class="brand-logo" />
+          <img src="image/logo-dark.svg?v=2" alt="Logo Sabato Pescatore" class="brand-logo" />
         </a>
         <nav class="site-nav">
           <a href="#hero">Home</a>
@@ -58,6 +92,7 @@
           <a href="#process">Siti Web</a>
           <a href="#automations-partner">Servizi AI</a>
           <a href="#it-infrastructure">Infrastrutture IT</a>
+          <a href="/faq.html">FAQ</a>
           <a href="#contact">Contatti</a>
         </nav>
       </div>
@@ -67,6 +102,9 @@
       <section id="hero" class="hero">
         <div class="hero-overlay"></div>
         <div class="hero-content container">
+          <h1 style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden;">
+            Sabato Pescatore - Consulente Informatico
+          </h1>
         </div>
       </section>
 
@@ -471,36 +509,57 @@
               <span>Messaggio</span>
               <textarea name="messaggio" rows="5" placeholder="Raccontami la tua esigenza..." required></textarea>
             </label>
+            <div class="contact-field contact-field--full">
+              <div class="g-recaptcha" data-sitekey="6LcSuZosAAAAAGqNeRohw4twid94gN8vQswEhEhW"></div>
+            </div>
+            <label class="contact-field contact-field--full contact-consent">
+              <span class="contact-consent__row">
+                <input type="checkbox" name="privacy-consenso" required />
+                <span>
+                  Ho letto e accetto la
+                  <a href="/privacy-policy.html" target="_blank" rel="noopener noreferrer">Privacy Policy</a>
+                  e la
+                  <a href="/cookie-policy.html" target="_blank" rel="noopener noreferrer">Cookie Policy</a>.
+                </span>
+              </span>
+            </label>
             <button class="btn btn-solid contact-submit" type="submit">Invia richiesta</button>
           </form>
         </div>
       </section>
+
     </main>
 
     <footer class="site-footer">
       <div class="container site-footer-grid">
         <div>
           <a href="#hero" class="footer-brand">
-            <img src="image/logo-dark.svg?v=1" alt="Logo Sabato Pescatore" class="footer-brand-logo" />
+            <img src="image/logo-dark.svg?v=2" alt="Logo Sabato Pescatore" class="footer-brand-logo" />
           </a>
-          <p class="footer-caption">Sviluppo siti web, infrastrutture IT, servizi AI e assistenza hardware/software.</p>
+          <p class="footer-caption">Sviluppo siti web, gestione di Infrastrutture IT, automazioni con servizi AI e assistenza hardware/software.</p>
         </div>
         <div>
           <p class="footer-title">Contatti</p>
           <div class="footer-links">
             <a class="footer-contact-item" href="mailto:info@sabatopescatore.it"><span class="footer-icon">✉</span>info@sabatopescatore.it</a>
             <span class="footer-contact-item"><span class="footer-icon">🌍</span>Da remoto in tutto il mondo</span>
+            <div class="footer-service-links">
+              <a href="#services">Servizi</a>
+              <a href="#process">Workflow</a>
+              <a href="#automations-partner">Servizi AI</a>
+              <a href="#it-infrastructure">Infrastrutture IT</a>
+              <a href="/faq.html">FAQ</a>
+            </div>
           </div>
         </div>
       </div>
       <div class="site-footer-bottom">
         <div class="container site-footer-bottom-row">
-          <p>© 2026 Sabato Pescatore. Tutti i diritti riservati.</p>
+          <p>© 2026 Sabato Pescatore - P.IVA 03160480640. Tutti i diritti riservati.</p>
           <div class="footer-bottom-links">
-            <a href="#services">Servizi</a>
-            <a href="#process">Workflow</a>
-            <a href="#automations-partner">Servizi AI</a>
-            <a href="#it-infrastructure">Infrastrutture IT</a>
+            <a href="/privacy-policy.html">Privacy Policy</a>
+            <a href="/cookie-policy.html">Cookie Policy</a>
+            <button class="cookie-reset-link" type="button" data-cookie-reset>Reset cookie</button>
             <a href="#about">About</a>
             <a href="#contact">Contatti</a>
           </div>
@@ -511,5 +570,6 @@
     <script src="https://unpkg.com/gsap@3.12.5/dist/gsap.min.js"></script>
     <script src="https://unpkg.com/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
     <script type="module" src="./script.js"></script>
+    <script src="./cookie-consent.js" defer></script>
   </body>
 </html>

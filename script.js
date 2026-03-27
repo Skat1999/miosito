@@ -1030,122 +1030,161 @@ function initProcessDynamic() {
 }
 
 function initWorkflowMorph() {
-  const section = document.querySelector("#process.workflow-web");
+  const section = document.querySelector("#process.workflow-morph");
   if (!section) return;
 
-  const wordEl = section.querySelector("#workflow-morph-word");
-  const cards = Array.from(section.querySelectorAll(".workflow-card"));
-  if (!wordEl || !cards.length) return;
+  const wordEl = section.querySelector(".workflow-morph__word");
+  const subEl = section.querySelector("#workflow-morph-sub");
+  const previewWrap = section.querySelector(".workflow-morph__preview");
+  const previewImg = section.querySelector("#workflow-morph-preview-img");
+  const steps = Array.from(section.querySelectorAll(".workflow-step"));
+  const cards = Array.from(section.querySelectorAll(".workflow-photo-card"));
+  if (!wordEl || !subEl || !steps.length || !cards.length) return;
 
-  const words = cards.map((card) => {
-    const title = card.querySelector("h3");
-    return (title?.textContent || "").trim();
-  }).filter(Boolean);
+  const words = ["Create", "Design", "Collaborate", "Go Live"];
+  const subs = [
+    "Analisi obiettivi, architettura pagine e posizionamento orientato alle conversioni.",
+    "Interfacce moderne, responsive e ad alto impatto visivo su desktop e mobile.",
+    "Sviluppo in sprint con feedback continuo e massima trasparenza sul progresso.",
+    "Messa online, SEO tecnico, performance tuning e supporto post-lancio.",
+  ];
+  const previewImages = [
+    "https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?auto=format&fit=crop&w=1200&q=80",
+    "https://images.unsplash.com/photo-1558655146-9f40138edfeb?auto=format&fit=crop&w=1200&q=80",
+    "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1200&q=80",
+    "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=80",
+  ];
   if (!words.length) return;
 
-  const glyphs = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
-  let activeIndex = 0;
+  let currentIndex = 0;
   let paused = false;
   let animating = false;
-  let rotateTimer = null;
-  let frameTimer = null;
+  let autoTimer = null;
 
-  const setActiveCard = (index) => {
-    const clamped = ((index % cards.length) + cards.length) % cards.length;
+  const setActiveUI = (index) => {
+    const clamped = ((index % words.length) + words.length) % words.length;
+    steps.forEach((step, i) => step.classList.toggle("active", i === clamped));
     cards.forEach((card, i) => {
-      card.classList.toggle("is-active", i === clamped);
+      card.classList.toggle("active", i === clamped);
+      const img = card.querySelector(".workflow-photo-card__img");
+      if (img && i === clamped) img.classList.remove("was-active");
     });
-    activeIndex = clamped;
+    subEl.style.opacity = "0";
+    window.setTimeout(() => {
+      subEl.textContent = subs[clamped];
+      subEl.style.opacity = "1";
+    }, 100);
+    currentIndex = clamped;
   };
 
-  const randomGlyph = () => glyphs.charAt(Math.floor(Math.random() * glyphs.length));
-  const pickChar = (value, idx) => (idx < value.length ? value.charAt(idx) : "");
+  const setPreview = (index, dir = 1) => {
+    if (!previewWrap || !previewImg) return;
+    const nextSrc = previewImages[index];
+    if (!nextSrc) return;
+    previewWrap.classList.add("is-switching");
+    previewImg.style.transform = `translateX(${dir > 0 ? 28 : -28}px) scale(1.03)`;
+    window.setTimeout(() => {
+      previewImg.style.backgroundImage = `url('${nextSrc}')`;
+      previewImg.style.transform = "translateX(0) scale(1)";
+      previewWrap.classList.remove("is-switching");
+    }, 170);
+  };
 
-  const morphWord = (nextWord, nextIndex) => {
+  const morphTo = (nextIndex) => {
+    if (nextIndex === currentIndex || animating) return;
     if (animating) return;
     animating = true;
-    if (frameTimer) window.clearInterval(frameTimer);
+    const dir = nextIndex > currentIndex ? 1 : -1;
+    const currentChars = Array.from(wordEl.querySelectorAll("span"));
+    currentChars.forEach((charEl, i) => {
+      window.setTimeout(() => {
+        charEl.style.opacity = "0";
+        charEl.style.transform = `translateY(${-8 * dir}px)`;
+      }, i * 25);
+    });
 
-    const current = wordEl.textContent || "";
-    const maxLen = Math.max(current.length, nextWord.length);
-    let frame = 0;
-    const vanishFrames = maxLen + 4;
-    const buildFrames = maxLen + 5;
-    const totalFrames = vanishFrames + buildFrames;
+    const prevCard = cards[currentIndex];
+    const prevImg = prevCard?.querySelector(".workflow-photo-card__img");
+    if (prevImg) {
+      prevImg.classList.add("was-active");
+      window.setTimeout(() => prevImg.classList.remove("was-active"), 500);
+    }
 
-    frameTimer = window.setInterval(() => {
-      frame += 1;
-      let out = "";
-      if (frame <= vanishFrames) {
-        const vanishProgress = frame / vanishFrames;
-        for (let i = 0; i < maxLen; i += 1) {
-          if (i < Math.floor(vanishProgress * maxLen)) out += Math.random() > 0.45 ? randomGlyph() : "";
-          else out += pickChar(current, i);
-        }
-      } else {
-        const buildProgress = (frame - vanishFrames) / buildFrames;
-        for (let i = 0; i < maxLen; i += 1) {
-          if (i < Math.floor(buildProgress * maxLen)) out += pickChar(nextWord, i);
-          else out += Math.random() > 0.4 ? randomGlyph() : "";
-        }
-      }
-      wordEl.textContent = out || randomGlyph();
-
-      if (frame >= totalFrames) {
-        window.clearInterval(frameTimer);
-        frameTimer = null;
-        wordEl.textContent = nextWord;
-        setActiveCard(nextIndex);
+    window.setTimeout(() => {
+      const nextWord = words[nextIndex];
+      wordEl.innerHTML = nextWord
+        .split("")
+        .map(
+          (char) =>
+            `<span style="opacity:0;transform:translateY(${8 * dir}px)">${char === " " ? "&nbsp;" : char}</span>`
+        )
+        .join("");
+      Array.from(wordEl.querySelectorAll("span")).forEach((charEl, i) => {
+        window.setTimeout(() => {
+          charEl.style.opacity = "1";
+          charEl.style.transform = "translateY(0)";
+        }, i * 34);
+      });
+      setActiveUI(nextIndex);
+      setPreview(nextIndex, dir);
+      window.setTimeout(() => {
+        cards.forEach((card) => {
+          const img = card.querySelector(".workflow-photo-card__img");
+          if (!img) return;
+          if (card.classList.contains("active")) img.classList.remove("was-active");
+        });
         animating = false;
-      }
-    }, 34);
+      }, 320);
+    }, currentChars.length * 25 + 50);
   };
 
-  const goToIndex = (nextIndex) => {
-    const clamped = ((nextIndex % words.length) + words.length) % words.length;
-    if (words[clamped] === wordEl.textContent && activeIndex === clamped) return;
-    morphWord(words[clamped], clamped);
+  const seedWord = (value) => {
+    wordEl.innerHTML = value
+      .split("")
+      .map((char) => `<span>${char === " " ? "&nbsp;" : char}</span>`)
+      .join("");
   };
 
-  const startRotation = () => {
-    if (rotateTimer) window.clearInterval(rotateTimer);
-    rotateTimer = window.setInterval(() => {
+  const startAuto = () => {
+    if (autoTimer) window.clearInterval(autoTimer);
+    autoTimer = window.setInterval(() => {
       if (paused || animating) return;
-      goToIndex(activeIndex + 1);
+      morphTo((currentIndex + 1) % words.length);
     }, 2800);
   };
 
-  const pause = () => {
+  setActiveUI(0);
+  seedWord(words[0]);
+  setPreview(0, 1);
+  startAuto();
+
+  section.addEventListener("mouseenter", () => {
     paused = true;
-  };
-
-  const resume = () => {
+  });
+  section.addEventListener("mouseleave", () => {
     paused = false;
-  };
-
-  setActiveCard(0);
-  wordEl.textContent = words[0];
-  startRotation();
-
-  section.addEventListener("mouseenter", pause);
-  section.addEventListener("mouseleave", resume);
-  section.addEventListener("focusin", pause);
+  });
+  section.addEventListener("focusin", () => {
+    paused = true;
+  });
   section.addEventListener("focusout", () => {
     const focusedInside = section.contains(document.activeElement);
-    if (!focusedInside) resume();
+    if (!focusedInside) paused = false;
   });
 
-  cards.forEach((card, index) => {
-    card.addEventListener("mouseenter", () => {
+  [...steps, ...cards].forEach((el) => {
+    const idx = Number(el.dataset.step || "0");
+    el.addEventListener("mouseenter", () => {
       paused = true;
-      goToIndex(index);
+      morphTo(idx);
     });
-    card.addEventListener("mouseleave", () => {
-      paused = false;
-    });
-    card.addEventListener("focusin", () => {
+    el.addEventListener("focusin", () => {
       paused = true;
-      goToIndex(index);
+      morphTo(idx);
+    });
+    el.addEventListener("click", () => {
+      paused = true;
+      morphTo(idx);
     });
   });
 }
@@ -1283,11 +1322,12 @@ function initAboutTypewriter() {
 function initServicesCarousel() {
   const track = document.querySelector("#services-track");
   const trackInner = document.querySelector("#services-track-inner");
+  const carousel = document.querySelector("#services-carousel");
   const prev = document.querySelector("#services-prev");
   const next = document.querySelector("#services-next");
   const section = document.querySelector("#services");
   const dots = Array.from(document.querySelectorAll("#services-dots .dot"));
-  if (!track || !prev || !next || !section) return;
+  if (!track || !prev || !next || !section || !carousel) return;
 
   const cards = trackInner
     ? Array.from(trackInner.querySelectorAll(".service-card"))
@@ -1297,16 +1337,28 @@ function initServicesCarousel() {
   // Mobile: show all services as a normal vertical list.
   if (isMobile) {
     if (trackInner) {
+      trackInner.style.setProperty("--slide-count", "1");
+      trackInner.classList.add("services-track-inner--all");
       trackInner.style.transform = "";
-      trackInner.style.removeProperty("--slide-count");
+      trackInner.style.setProperty("display", "grid");
+      trackInner.style.setProperty("width", "100%");
+      trackInner.style.setProperty("grid-template-columns", "repeat(2, minmax(0, 1fr))");
+      trackInner.style.setProperty("grid-template-rows", "repeat(2, auto)");
+      trackInner.style.setProperty("align-items", "stretch");
+      trackInner.style.setProperty("gap", "1rem");
     }
+    document.body.classList.add("services-show-all-cards");
+    document.body.classList.remove("services-freeze-bg");
+    document.body.classList.remove("services-tunnel-mode");
     cards.forEach((card) => {
       card.style.transform = "none";
       card.style.opacity = "1";
       card.style.zIndex = "auto";
-      card.classList.remove("is-active");
+      card.style.pointerEvents = "auto";
+      card.classList.add("is-active");
+      card.classList.remove("is-past");
     });
-    dots.forEach((dot) => dot.classList.remove("is-active"));
+    dots.forEach((dot) => dot.classList.add("is-active"));
     return;
   }
 
@@ -1489,9 +1541,13 @@ function initServicesCarousel() {
 
   if (gsapLib && scrollTriggerLib) {
     scrollTriggerLib.create({
-      trigger: section,
+      // Durante il ciclo card: blocca la pagina sulla zona Servizi.
+      trigger: carousel,
       start: "top top",
-      end: "bottom bottom",
+      end: "+=145%",
+      pin: true,
+      pinSpacing: true,
+      anticipatePin: 1,
       scrub: true,
       onEnter: (self) => {
         applyServicesScroll(self.progress);

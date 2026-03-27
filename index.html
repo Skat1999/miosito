@@ -130,58 +130,92 @@
         </div>
       </section>
 
-      <section id="process" class="workflow-web" aria-labelledby="workflow-title">
-        <div class="workflow-orb workflow-orb--teal" aria-hidden="true"></div>
-        <div class="workflow-orb workflow-orb--blue" aria-hidden="true"></div>
-        <div class="workflow-web__container">
-          <div class="workflow-web__head">
-            <p class="workflow-web__kicker">WORKFLOW WEB</p>
-            <h2 id="workflow-title" class="workflow-web__title">
-              Creo, collaboro e metto online siti che fanno crescere il business.
-              <span class="workflow-web__morphline" aria-live="polite">
-                <span class="workflow-web__keyword" id="workflow-morph-word">Create</span>
-              </span>
-            </h2>
+      <section id="process" class="workflow-morph" aria-labelledby="workflow-title">
+        <div class="workflow-morph__orb workflow-morph__orb--teal" aria-hidden="true"></div>
+        <div class="workflow-morph__orb workflow-morph__orb--blue" aria-hidden="true"></div>
+        <div class="workflow-morph__container">
+          <div class="workflow-morph__divider" aria-hidden="true"></div>
+          <div class="workflow-morph__top">
+            <div class="workflow-morph__headline">
+              <p class="workflow-morph__tag">WORKFLOW WEB</p>
+              <h2 id="workflow-title" class="workflow-morph__word" aria-live="polite">Create</h2>
+              <p class="workflow-morph__sub" id="workflow-morph-sub">
+                Analisi obiettivi, architettura pagine e posizionamento orientato alle conversioni.
+              </p>
+            </div>
+            <div class="workflow-morph__preview" aria-hidden="true">
+              <div
+                class="workflow-morph__preview-img"
+                id="workflow-morph-preview-img"
+                style="background-image:url('https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?auto=format&fit=crop&w=1200&q=80')"
+              ></div>
+            </div>
+            <div class="workflow-morph__steps">
+              <button class="workflow-step active" data-step="0" type="button"><span class="workflow-step__dot"></span><span class="workflow-step__text">Create</span></button>
+              <button class="workflow-step" data-step="1" type="button"><span class="workflow-step__dot"></span><span class="workflow-step__text">Design</span></button>
+              <button class="workflow-step" data-step="2" type="button"><span class="workflow-step__dot"></span><span class="workflow-step__text">Collaborate</span></button>
+              <button class="workflow-step" data-step="3" type="button"><span class="workflow-step__dot"></span><span class="workflow-step__text">Go Live</span></button>
+            </div>
           </div>
-          <div class="workflow-web__grid">
-            <article class="workflow-card" tabindex="0">
-              <span class="workflow-card__num">01</span>
-              <div class="workflow-card__content">
-                <p class="workflow-card__step">STRATEGIA</p>
-                <h3>Create</h3>
-                <p class="workflow-card__desc">
-                  Analisi obiettivi, architettura pagine e posizionamento orientato alle conversioni.
-                </p>
+
+          <div class="workflow-cards">
+            <article class="workflow-photo-card active" data-step="0" tabindex="0">
+              <div class="workflow-photo-card__slider">
+                <div class="workflow-photo-card__img" style="background-image:url('https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?auto=format&fit=crop&w=900&q=80')"></div>
+              </div>
+              <div class="workflow-photo-card__watermark" aria-hidden="true">
+                <img src="https://unpkg.com/lucide-static@latest/icons/target.svg" alt="" loading="lazy" decoding="async" />
+              </div>
+              <div class="workflow-photo-card__overlay"></div>
+              <div class="workflow-photo-card__body">
+                <p class="workflow-photo-card__num">01 - STRATEGIA</p>
+                <h3 class="workflow-photo-card__title">Create</h3>
+                <p class="workflow-photo-card__desc">Analisi obiettivi e architettura pagine orientata alle conversioni.</p>
               </div>
             </article>
-            <article class="workflow-card" tabindex="0">
-              <span class="workflow-card__num">02</span>
-              <div class="workflow-card__content">
-                <p class="workflow-card__step">DESIGN + UX</p>
-                <h3>Design</h3>
-                <p class="workflow-card__desc">
-                  Interfacce moderne, responsive e ad alto impatto visivo, curate su desktop e mobile.
-                </p>
+
+            <article class="workflow-photo-card" data-step="1" tabindex="0">
+              <div class="workflow-photo-card__slider">
+                <div class="workflow-photo-card__img" style="background-image:url('https://images.unsplash.com/photo-1558655146-9f40138edfeb?auto=format&fit=crop&w=900&q=80')"></div>
+              </div>
+              <div class="workflow-photo-card__watermark" aria-hidden="true">
+                <img src="https://unpkg.com/lucide-static@latest/icons/palette.svg" alt="" loading="lazy" decoding="async" />
+              </div>
+              <div class="workflow-photo-card__overlay"></div>
+              <div class="workflow-photo-card__body">
+                <p class="workflow-photo-card__num">02 - DESIGN + UX</p>
+                <h3 class="workflow-photo-card__title">Design</h3>
+                <p class="workflow-photo-card__desc">Interfacce moderne, responsive e ad alto impatto visivo.</p>
               </div>
             </article>
-            <article class="workflow-card" tabindex="0">
-              <span class="workflow-card__num">03</span>
-              <div class="workflow-card__content">
-                <p class="workflow-card__step">SVILUPPO</p>
-                <h3>Collaborate</h3>
-                <p class="workflow-card__desc">
-                  Sviluppo in sprint con feedback continuo, allineamento costante e massima trasparenza.
-                </p>
+
+            <article class="workflow-photo-card" data-step="2" tabindex="0">
+              <div class="workflow-photo-card__slider">
+                <div class="workflow-photo-card__img" style="background-image:url('https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=900&q=80')"></div>
+              </div>
+              <div class="workflow-photo-card__watermark" aria-hidden="true">
+                <img src="https://unpkg.com/lucide-static@latest/icons/users.svg" alt="" loading="lazy" decoding="async" />
+              </div>
+              <div class="workflow-photo-card__overlay"></div>
+              <div class="workflow-photo-card__body">
+                <p class="workflow-photo-card__num">03 - SVILUPPO</p>
+                <h3 class="workflow-photo-card__title">Collaborate</h3>
+                <p class="workflow-photo-card__desc">Sprint rapidi con feedback continuo e massima trasparenza.</p>
               </div>
             </article>
-            <article class="workflow-card" tabindex="0">
-              <span class="workflow-card__num">04</span>
-              <div class="workflow-card__content">
-                <p class="workflow-card__step">LANCIO</p>
-                <h3>Go Live</h3>
-                <p class="workflow-card__desc">
-                  Messa online, SEO tecnico, performance tuning e supporto evolutivo post-lancio.
-                </p>
+
+            <article class="workflow-photo-card" data-step="3" tabindex="0">
+              <div class="workflow-photo-card__slider">
+                <div class="workflow-photo-card__img" style="background-image:url('https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=900&q=80')"></div>
+              </div>
+              <div class="workflow-photo-card__watermark" aria-hidden="true">
+                <img src="https://unpkg.com/lucide-static@latest/icons/rocket.svg" alt="" loading="lazy" decoding="async" />
+              </div>
+              <div class="workflow-photo-card__overlay"></div>
+              <div class="workflow-photo-card__body">
+                <p class="workflow-photo-card__num">04 - LANCIO</p>
+                <h3 class="workflow-photo-card__title">Go Live</h3>
+                <p class="workflow-photo-card__desc">SEO tecnico, performance tuning e supporto evolutivo.</p>
               </div>
             </article>
           </div>

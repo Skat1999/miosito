@@ -1,3 +1,6 @@
 .vercel
 .DS_Store
 tmp_frames/
+.env
+contact-config.php
+/vendor/

@@ -1,21 +1,23 @@
 # Sabato Pescatore
 
-> Sito ufficiale di Sabato Pescatore, consulente informatico.
+> Sito ufficiale di Sabato Pescatore, consulente informatico ad Avellino.
 
 ## Site
 - URL: https://sabatopescatore.it/
 - Lingua principale: it-IT
 - Ambito: sviluppo web, automazioni AI, infrastrutture IT, supporto tecnico
+- Base operativa: Avellino, Campania, Italia
 
 ## Main Pages
 - Home: https://sabatopescatore.it/
 - FAQ: https://sabatopescatore.it/faq.html
+- Confronto: https://sabatopescatore.it/sabato-pescatore-vs-agenzia-web-avellino.html
 - Privacy Policy: https://sabatopescatore.it/privacy-policy.html
 - Cookie Policy: https://sabatopescatore.it/cookie-policy.html
 
 ## Identity
 - Nome: Sabato Pescatore
-- Ruolo: Consulente Informatico
+- Ruolo: Consulente Informatico ad Avellino
 - Email: info@sabatopescatore.it
 - P.IVA: 03160480640
 
